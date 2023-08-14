@@ -75,8 +75,8 @@ CXXFLAGS += -D USE_HBM
 ############################## Setting up Kernel Variables ##############################
 # Kernel compiler global settings
 VPP_FLAGS += --save-temps
-VPP_FLAGS += --hls.jobs 24
-VPP_LDFLAGS += --optimize 2 --vivado.impl.job 24 --vivado.synth.jobs 24
+VPP_FLAGS += --hls.jobs 8
+VPP_LDFLAGS += --optimize 2 --vivado.impl.job 8 --vivado.synth.jobs 8
 
 VPP_FLAGS += -I$(XFLIB_DIR)/L1/include
 VPP_FLAGS += -Iinclude
@@ -101,7 +101,7 @@ xclbin: build
 
 $(BUILD_DIR)/krnl_montgomery.xclbin: ../kernels/fe_to_mont.xo ../kernels/mont_to_fe.xo ../kernels/mont_mult.xo
 	mkdir -p $(BUILD_DIR)
-	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 500 --config conn_u55n.cfg  $(+)
+	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 490 --config conn_u55n.cfg  $(+)
 	v++ -p $(LINK_OUTPUT) $(VPP_FLAGS) -t $(TARGET) --platform $(PLATFORM) --package.out_dir $(PACKAGE_OUT) -o $(BUILD_DIR)/krnl_montgomery.xclbin
 
 ############################## Setting Rules for Host (Building Host Executable) ####################################

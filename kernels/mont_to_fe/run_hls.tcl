@@ -35,7 +35,7 @@ open_solution -reset solution1 -flow_target vitis
 set_part  {XCU55C-FSVH2892-2L-E}
 #VARIUM C1100(U55N) PART
 #set_part  {XCU55N-FSVH2892-2L-E}
-create_clock -period "490MHz"
+create_clock -period "460MHz"
 
 # Set variable to select which steps to execute
 set hls_exec 3
@@ -56,7 +56,7 @@ if {$hls_exec == 1} {
 	# Run Synthesis and RTL implementation with design export and Exit
 	csynth_design	
 	config_export -vivado_impl_strategy Performance_RefinePlacement
-        config_export -vivado_phys_opt all
+    config_export -vivado_phys_opt all
 	export_design -rtl verilog -flow impl -format xo -output ../mont_to_fe.xo
 }
 
