@@ -36,7 +36,7 @@ set_part  {xcu55c-fsvh2892-2L-e}
 #VARIUM C1100 (U55N) PART
 #set_part  {XCU55N-FSVH2892-2L-E}
 
-create_clock -period "460MHz"
+create_clock -period "500MHz"
 
 # Set variable to select which steps to execute
 set hls_exec 3
