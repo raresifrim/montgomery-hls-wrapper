@@ -38,8 +38,8 @@
 		"ap_ctrl_chain_protocol_continue":"ap_continue"
 	},
 	"rtl_performance":{
-		"latency":"289",
-		"II":"289"
+		"latency":"290",
+		"II":"290"
 	},
 	"rtl_resource_usage":{
 		"FF":"2632",
