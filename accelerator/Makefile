@@ -71,7 +71,7 @@ CXXFLAGS += -I$(XFLIB_DIR)/../utils/L1/include
 
 # Host compiler global settings
 CXXFLAGS += -fmessage-length=0
-CXXFLAGS += -D USE_HBM
+#CXXFLAGS += -D USE_HBM
 ############################## Setting up Kernel Variables ##############################
 # Kernel compiler global settings
 VPP_FLAGS += --save-temps
@@ -101,7 +101,7 @@ xclbin: build
 
 $(BUILD_DIR)/krnl_montgomery.xclbin: ../kernels/mont_mult.xo
 	mkdir -p $(BUILD_DIR)
-	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 470 --config conn_u55c.cfg  $(+)
+	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 380 --config conn.cfg  $(+)
 	v++ -p $(LINK_OUTPUT) $(VPP_FLAGS) -t $(TARGET) --platform $(PLATFORM) --package.out_dir $(PACKAGE_OUT) -o $(BUILD_DIR)/krnl_montgomery.xclbin
 
 ############################## Setting Rules for Host (Building Host Executable) ####################################
