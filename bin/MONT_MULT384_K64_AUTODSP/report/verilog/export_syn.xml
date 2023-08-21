@@ -1,0 +1,436 @@
+<profile>
+  <RunData>
+    <RUN_TYPE>synth</RUN_TYPE>
+    <VIVADO_VERSION>v.2022.1</VIVADO_VERSION>
+    <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+  </RunData>
+  <TimingReport>
+    <TargetClockPeriod>1.667</TargetClockPeriod>
+    <AchievedClockPeriod>2.210</AchievedClockPeriod>
+    <CLOCK_NAME>ap_clk</CLOCK_NAME>
+    <CP_FINAL>2.210</CP_FINAL>
+    <CP_ROUTE>NA</CP_ROUTE>
+    <CP_SYNTH>2.210</CP_SYNTH>
+    <CP_TARGET>1.667</CP_TARGET>
+    <SLACK_FINAL>-0.543</SLACK_FINAL>
+    <SLACK_ROUTE/>
+    <SLACK_SYNTH>-0.543</SLACK_SYNTH>
+    <TIMING_MET>FALSE</TIMING_MET>
+    <TNS_FINAL>-174.475</TNS_FINAL>
+    <TNS_ROUTE>NA</TNS_ROUTE>
+    <TNS_SYNTH>-174.475</TNS_SYNTH>
+    <WNS_FINAL>-0.543</WNS_FINAL>
+    <WNS_ROUTE>NA</WNS_ROUTE>
+    <WNS_SYNTH>-0.543</WNS_SYNTH>
+  </TimingReport>
+  <AreaReport>
+    <Resources>
+      <BRAM>42</BRAM>
+      <CLB>0</CLB>
+      <DSP>12</DSP>
+      <FF>13035</FF>
+      <LATCH>0</LATCH>
+      <LUT>8797</LUT>
+      <SRL>1460</SRL>
+      <URAM>0</URAM>
+    </Resources>
+    <AvailableResources>
+      <BRAM>4032</BRAM>
+      <CLB>0</CLB>
+      <DSP>9024</DSP>
+      <FF>2607360</FF>
+      <LUT>1303680</LUT>
+      <URAM>960</URAM>
+    </AvailableResources>
+  </AreaReport>
+  <RtlModules>
+    <RtlModule CELL="inst" DEPTH="0" IS_TOP="1" TYPE="function" MODULENAME="mont_mult" DISPNAME="inst" RTLNAME="mont_mult">
+      <SubModules count="17">compute_mm_U0 control_s_axi_U entry_proc_U0 gmem_a_m_axi_U gmem_b_m_axi_U gmem_result_m_axi_U inStream_A_U inStream_B_U outStream_U read_input_1_U0 read_input_U0 result_c_U size_c11_U size_c_U start_for_compute_mm_U0_U start_for_write_result_U0_U write_result_U0</SubModules>
+      <Resources BRAM="42" DSP="12" FF="13035" LUT="8797"/>
+      <LocalResources FF="6" LUT="3"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0" DEPTH="1" TYPE="function" MODULENAME="compute_mm" DISPNAME="compute_mm_U0" RTLNAME="mont_mult_compute_mm">
+      <SubModules count="1">grp_rtl_model_fu_95</SubModules>
+      <Resources DSP="12" FF="5262" LUT="2475"/>
+      <LocalResources FF="1542" LUT="126"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_95" DEPTH="2" TYPE="function" MODULENAME="rtl_model" DISPNAME="grp_rtl_model_fu_95" RTLNAME="rtl_model">
+      <SubModules count="1">k64</SubModules>
+      <Resources DSP="12" FF="3720" LUT="2349"/>
+      <LocalResources FF="1817" LUT="1646"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_95/k64" DEPTH="3" TYPE="rtl" MODULENAME="karatsuba64" DISPNAME="k64" RTLNAME="karatsuba64">
+      <SubModules count="3">kom1 kom2 kom3</SubModules>
+      <Resources DSP="12" FF="1903" LUT="703"/>
+      <LocalResources FF="1088" LUT="424"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_95/k64/kom1" DEPTH="4" TYPE="rtl" MODULENAME="karatsuba32" DISPNAME="kom1" RTLNAME="karatsuba32">
+      <Resources DSP="4" FF="249" LUT="86"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_95/k64/kom2" DEPTH="4" TYPE="rtl" MODULENAME="karatsuba32" DISPNAME="kom2" RTLNAME="karatsuba32">
+      <Resources DSP="4" FF="244" LUT="86"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_95/k64/kom3" DEPTH="4" TYPE="rtl" MODULENAME="karatsuba32" DISPNAME="kom3" RTLNAME="karatsuba32">
+      <Resources DSP="4" FF="322" LUT="107"/>
+    </RtlModule>
+    <RtlModule CELL="inst/control_s_axi_U" BINDMODULE="mont_mult_control_s_axi" DEPTH="1" TYPE="rtl" MODULENAME="control_s_axi" DISPNAME="control_s_axi_U" RTLNAME="mont_mult_control_s_axi">
+      <Resources FF="281" LUT="432"/>
+    </RtlModule>
+    <RtlModule CELL="inst/entry_proc_U0" DEPTH="1" TYPE="function" MODULENAME="entry_proc" DISPNAME="entry_proc_U0" RTLNAME="mont_mult_entry_proc">
+      <Resources FF="1"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_a_m_axi_U" BINDMODULE="mont_mult_gmem_a_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_a_m_axi" DISPNAME="gmem_a_m_axi_U" RTLNAME="mont_mult_gmem_a_m_axi">
+      <Resources BRAM="13" FF="1635" LUT="1332"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_b_m_axi_U" BINDMODULE="mont_mult_gmem_b_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_b_m_axi" DISPNAME="gmem_b_m_axi_U" RTLNAME="mont_mult_gmem_b_m_axi">
+      <Resources BRAM="13" FF="1635" LUT="1332"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_result_m_axi_U" BINDMODULE="mont_mult_gmem_result_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_result_m_axi" DISPNAME="gmem_result_m_axi_U" RTLNAME="mont_mult_gmem_result_m_axi">
+      <Resources BRAM="16" FF="1586" LUT="1723"/>
+    </RtlModule>
+    <RtlModule CELL="inst/inStream_A_U" BINDMODULE="mont_mult_fifo_w384_d4_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d4_A" DISPNAME="inStream_A_U" RTLNAME="mont_mult_fifo_w384_d4_A">
+      <Resources FF="398" LUT="235"/>
+      <LocalResources FF="12" LUT="13"/>
+    </RtlModule>
+    <RtlModule CELL="inst/inStream_B_U" BINDMODULE="mont_mult_fifo_w384_d4_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d4_A" DISPNAME="inStream_B_U" RTLNAME="mont_mult_fifo_w384_d4_A">
+      <Resources FF="397" LUT="234"/>
+      <LocalResources FF="11" LUT="12"/>
+    </RtlModule>
+    <RtlModule CELL="inst/outStream_U" BINDMODULE="mont_mult_fifo_w384_d4_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d4_A" DISPNAME="outStream_U" RTLNAME="mont_mult_fifo_w384_d4_A">
+      <Resources FF="396" LUT="230"/>
+      <LocalResources FF="10" LUT="8"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0" DEPTH="1" TYPE="function" MODULENAME="read_input_1" DISPNAME="read_input_1_U0" RTLNAME="mont_mult_read_input_1">
+      <SubModules count="1">grp_read_input_1_Pipeline_mem_rd_fu_62</SubModules>
+      <Resources FF="174" LUT="206"/>
+      <LocalResources FF="106" LUT="110"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0/grp_read_input_1_Pipeline_mem_rd_fu_62" DEPTH="2" TYPE="function" MODULENAME="read_input_1_Pipeline_mem_rd" DISPNAME="grp_read_input_1_Pipeline_mem_rd_fu_62" RTLNAME="mont_mult_read_input_1_Pipeline_mem_rd">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="68" LUT="96"/>
+      <LocalResources FF="66" LUT="12"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0/grp_read_input_1_Pipeline_mem_rd_fu_62/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="84"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0" DEPTH="1" TYPE="function" MODULENAME="read_input" DISPNAME="read_input_U0" RTLNAME="mont_mult_read_input">
+      <SubModules count="1">grp_read_input_Pipeline_mem_rd_fu_82</SubModules>
+      <Resources FF="175" LUT="209"/>
+      <LocalResources FF="107" LUT="114"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0/grp_read_input_Pipeline_mem_rd_fu_82" DEPTH="2" TYPE="function" MODULENAME="read_input_Pipeline_mem_rd" DISPNAME="grp_read_input_Pipeline_mem_rd_fu_82" RTLNAME="mont_mult_read_input_Pipeline_mem_rd">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="68" LUT="95"/>
+      <LocalResources FF="66" LUT="12"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0/grp_read_input_Pipeline_mem_rd_fu_82/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="83"/>
+    </RtlModule>
+    <RtlModule CELL="inst/result_c_U" BINDMODULE="mont_mult_fifo_w64_d4_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w64_d4_S" DISPNAME="result_c_U" RTLNAME="mont_mult_fifo_w64_d4_S">
+      <Resources FF="237" LUT="67"/>
+      <LocalResources FF="5" LUT="8"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="result_c_U" SOURCE="mont_mult.cpp:75" URAM="0" VARIABLE="result_c"/>
+    </RtlModule>
+    <RtlModule CELL="inst/size_c11_U" BINDMODULE="mont_mult_fifo_w32_d2_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w32_d2_S" DISPNAME="size_c11_U" RTLNAME="mont_mult_fifo_w32_d2_S">
+      <Resources FF="68" LUT="38"/>
+      <LocalResources FF="4" LUT="6"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="size_c11_U" SOURCE="mont_mult.cpp:75" URAM="0" VARIABLE="size_c11"/>
+    </RtlModule>
+    <RtlModule CELL="inst/size_c_U" BINDMODULE="mont_mult_fifo_w32_d2_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w32_d2_S" DISPNAME="size_c_U" RTLNAME="mont_mult_fifo_w32_d2_S">
+      <Resources FF="68" LUT="37"/>
+      <LocalResources FF="4" LUT="5"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="size_c_U" SOURCE="mont_mult.cpp:75" URAM="0" VARIABLE="size_c"/>
+    </RtlModule>
+    <RtlModule CELL="inst/start_for_compute_mm_U0_U" BINDMODULE="mont_mult_start_for_compute_mm_U0" DEPTH="1" TYPE="rtl" MODULENAME="start_for_compute_mm_U0" DISPNAME="start_for_compute_mm_U0_U" RTLNAME="mont_mult_start_for_compute_mm_U0">
+      <Resources FF="4" LUT="6"/>
+    </RtlModule>
+    <RtlModule CELL="inst/start_for_write_result_U0_U" BINDMODULE="mont_mult_start_for_write_result_U0" DEPTH="1" TYPE="rtl" MODULENAME="start_for_write_result_U0" DISPNAME="start_for_write_result_U0_U" RTLNAME="mont_mult_start_for_write_result_U0">
+      <Resources FF="5" LUT="10"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0" DEPTH="1" TYPE="function" MODULENAME="write_result" DISPNAME="write_result_U0" RTLNAME="mont_mult_write_result">
+      <SubModules count="1">grp_write_result_Pipeline_mem_wr_fu_73</SubModules>
+      <Resources FF="707" LUT="228"/>
+      <LocalResources FF="255" LUT="139"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0/grp_write_result_Pipeline_mem_wr_fu_73" DEPTH="2" TYPE="function" MODULENAME="write_result_Pipeline_mem_wr" DISPNAME="grp_write_result_Pipeline_mem_wr_fu_73" RTLNAME="mont_mult_write_result_Pipeline_mem_wr">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="452" LUT="89"/>
+      <LocalResources FF="450" LUT="9"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0/grp_write_result_Pipeline_mem_wr_fu_73/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="80"/>
+    </RtlModule>
+  </RtlModules>
+  <TimingPaths>
+    <TPATH DATAPATH_DELAY="2.192" DATAPATH_LOGIC_DELAY="0.908" DATAPATH_NET_DELAY="1.284" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[60]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.543" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[60]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[60]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.182" DATAPATH_LOGIC_DELAY="0.898" DATAPATH_NET_DELAY="1.284" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[57]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.533" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[57]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[57]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.177" DATAPATH_LOGIC_DELAY="0.938" DATAPATH_NET_DELAY="1.239" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[63]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.528" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[63]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[63]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.175" DATAPATH_LOGIC_DELAY="0.889" DATAPATH_NET_DELAY="1.286" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[58]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.526" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[58]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[58]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.165" DATAPATH_LOGIC_DELAY="0.886" DATAPATH_NET_DELAY="1.279" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[52]/D" LOGIC_LEVELS="19" MAX_FANOUT="204" SLACK="-0.516" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[52]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[52]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.164" DATAPATH_LOGIC_DELAY="0.878" DATAPATH_NET_DELAY="1.286" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[56]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.515" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[56]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[56]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.164" DATAPATH_LOGIC_DELAY="0.925" DATAPATH_NET_DELAY="1.239" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[62]/D" LOGIC_LEVELS="20" MAX_FANOUT="204" SLACK="-0.515" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[62]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[62]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.155" DATAPATH_LOGIC_DELAY="0.876" DATAPATH_NET_DELAY="1.279" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[49]/D" LOGIC_LEVELS="19" MAX_FANOUT="204" SLACK="-0.506" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[49]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[49]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.150" DATAPATH_LOGIC_DELAY="0.916" DATAPATH_NET_DELAY="1.234" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[55]/D" LOGIC_LEVELS="19" MAX_FANOUT="204" SLACK="-0.501" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[55]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[55]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.148" DATAPATH_LOGIC_DELAY="0.867" DATAPATH_NET_DELAY="1.281" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[50]/D" LOGIC_LEVELS="19" MAX_FANOUT="204" SLACK="-0.499" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep/C">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/counter_i_reg[0]_rep" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_65" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/temp[10][15]_i_43" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][15]_i_19" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="54"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next[50]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="35"/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[50]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="54"/>
+    </TPATH>
+  </TimingPaths>
+  <VivadoReportFiles>
+    <ReportFile TYPE="design_analysis" PATH="verilog/report/mont_mult_design_analysis_synth.rpt"/>
+    <ReportFile TYPE="failfast" PATH="verilog/report/mont_mult_failfast_synth.rpt"/>
+    <ReportFile TYPE="timing" PATH="verilog/report/mont_mult_timing_synth.rpt"/>
+    <ReportFile TYPE="timing_paths" PATH="verilog/report/mont_mult_timing_paths_synth.rpt"/>
+    <ReportFile TYPE="utilization" PATH="verilog/report/mont_mult_utilization_synth.rpt"/>
+    <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/mont_mult_utilization_hierarchical_synth.rpt"/>
+  </VivadoReportFiles>
+  <GeneralInfo NAME="General Information">
+    <item NAME="Date" VALUE="Mon Aug 21 15:58:27 +08 2023"/>
+    <item NAME="Version" VALUE="2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)"/>
+    <item NAME="Project" VALUE="mont_mult"/>
+    <item NAME="Solution" VALUE="solution1 (Vitis Kernel Flow Target)"/>
+    <item NAME="Product family" VALUE="virtexuplusHBM"/>
+    <item NAME="Target device" VALUE="xcu55c-fsvh2892-2L-e"/>
+  </GeneralInfo>
+  <RunOptions NAME="Run Constraints &amp; Options">
+    <General NAME="Design Constraints &amp; Options">
+      <item NAME="RTL Synthesis target clock" VALUE="1.667 ns"/>
+      <item NAME="C-Synthesis target clock" VALUE="1.667 ns"/>
+      <item NAME="C-Synthesis uncertainty" VALUE="27%"/>
+      <item NAME="config_export -ip_xdc_file" VALUE=""/>
+      <item NAME="config_export -ip_xdc_ooc_file" VALUE=""/>
+    </General>
+    <Syn NAME="RTL Synthesis Options">
+      <item NAME="config_export -vivado_synth_strategy" VALUE="Flow_PerfOptimized_high"/>
+      <item NAME="config_export -vivado_synth_design_args" VALUE="-directive sdx_optimization_effort_high"/>
+    </Syn>
+    <Reporting NAME="Reporting Options">
+      <item NAME="config_export -vivado_report_level" VALUE="2"/>
+      <item NAME="config_export -vivado_max_timing_paths" VALUE="10"/>
+    </Reporting>
+  </RunOptions>
+</profile>
+

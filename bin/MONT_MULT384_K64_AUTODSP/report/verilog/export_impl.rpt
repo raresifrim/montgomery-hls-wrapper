@@ -1,0 +1,393 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Mon Aug 21 15:58:27 +08 2023
+    * Version:         2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)
+    * Project:         mont_mult
+    * Solution:        solution1 (Vitis Kernel Flow Target)
+    * Product family:  virtexuplusHBM
+    * Target device:   xcu55c-fsvh2892-2L-e
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  1.667 ns
+    * C-Synthesis target clock:    1.667 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     Flow_PerfOptimized_high
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  Performance_ExtraTimingOpt
+    * config_export -vivado_phys_opt:       none
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              8288
+FF:               13137
+DSP:              12
+BRAM:             42
+URAM:             0
+SRL:              1142
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 1.667       |
+| Post-Synthesis | 2.210       |
+| Post-Route     | 2.583       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++------------------------------------------------+------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| Name                                           | LUT  | FF    | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source           |
++------------------------------------------------+------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| inst                                           | 8288 | 13137 | 12  | 42   |      |     |        |      |         |          |                  |
+|   (inst)                                       | 3    | 49    |     |      |      |     |        |      |         |          |                  |
+|   compute_mm_U0                                | 2486 | 5316  | 12  |      |      |     |        |      |         |          |                  |
+|     (compute_mm_U0)                            | 125  | 1543  |     |      |      |     |        |      |         |          |                  |
+|     grp_rtl_model_fu_95                        | 2361 | 3773  | 12  |      |      |     |        |      |         |          |                  |
+|       (grp_rtl_model_fu_95)                    | 1658 | 1870  |     |      |      |     |        |      |         |          |                  |
+|       k64                                      | 703  | 1903  | 12  |      |      |     |        |      |         |          |                  |
+|         (k64)                                  | 424  | 1088  |     |      |      |     |        |      |         |          |                  |
+|         kom1                                   | 86   | 249   | 4   |      |      |     |        |      |         |          |                  |
+|         kom2                                   | 86   | 244   | 4   |      |      |     |        |      |         |          |                  |
+|         kom3                                   | 107  | 322   | 4   |      |      |     |        |      |         |          |                  |
+|   control_s_axi_U                              | 427  | 281   |     |      |      |     |        |      |         |          |                  |
+|   entry_proc_U0                                |      | 1     |     |      |      |     |        |      |         |          |                  |
+|   gmem_a_m_axi_U                               | 1323 | 1635  |     | 13   |      |     |        |      |         |          |                  |
+|   gmem_b_m_axi_U                               | 1319 | 1635  |     | 13   |      |     |        |      |         |          |                  |
+|   gmem_result_m_axi_U                          | 1382 | 1591  |     | 16   |      |     |        |      |         |          |                  |
+|   inStream_A_U                                 | 234  | 398   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_A_U)                             | 12   | 12    |     |      |      |     |        |      |         |          |                  |
+|   inStream_B_U                                 | 233  | 397   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_B_U)                             | 11   | 11    |     |      |      |     |        |      |         |          |                  |
+|   outStream_U                                  | 229  | 396   |     |      |      |     |        |      |         |          |                  |
+|     (outStream_U)                              | 7    | 10    |     |      |      |     |        |      |         |          |                  |
+|   read_input_1_U0                              | 161  | 174   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_1_U0)                          | 67   | 106   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_1_Pipeline_mem_rd_fu_62     | 94   | 68    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_1_Pipeline_mem_rd_fu_62) | 11   | 66    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 83   | 2     |     |      |      |     |        |      |         |          |                  |
+|   read_input_U0                                | 161  | 175   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_U0)                            | 69   | 107   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_Pipeline_mem_rd_fu_82       | 93   | 68    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_Pipeline_mem_rd_fu_82)   | 11   | 66    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 82   | 2     |     |      |      |     |        |      |         |          |                  |
+|   result_c_U                                   | 66   | 237   |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |      |       |     |      |      |     |        | srl  | 0       | result_c | mont_mult.cpp:75 |
+|   size_c11_U                                   | 38   | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |      |       |     |      |      |     |        | srl  | 0       | size_c11 | mont_mult.cpp:75 |
+|   size_c_U                                     | 37   | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |      |       |     |      |      |     |        | srl  | 0       | size_c   | mont_mult.cpp:75 |
+|   start_for_compute_mm_U0_U                    | 6    | 4     |     |      |      |     |        |      |         |          |                  |
+|   start_for_write_result_U0_U                  | 9    | 5     |     |      |      |     |        |      |         |          |                  |
+|   write_result_U0                              | 180  | 707   |     |      |      |     |        |      |         |          |                  |
+|     (write_result_U0)                          | 92   | 255   |     |      |      |     |        |      |         |          |                  |
++------------------------------------------------+------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 0.64%  | OK     |
+| FD                                                        | 50%       | 0.50%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 0.30%  | OK     |
+| CARRY8                                                    | 25%       | 0.15%  | OK     |
+| MUXF7                                                     | 15%       | 0.06%  | OK     |
+| DSP                                                       | 80%       | 0.13%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 1.04%  | OK     |
+| URAM                                                      | 80%       | 0.00%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 0.58%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 24444     | 484    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.300ns)         | 0         | 84     | REVIEW |
+| Number of paths above max Net budgeting (0.208ns)         | 0         | 100    | REVIEW |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was NOT met
++--------+--------+--------------------------------------------------------------+--------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path   |  SLACK | STARTPOINT PIN                                               | ENDPOINT PIN                                           | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|        |        |                                                              |                                                        |              |            |                |          DELAY |        DELAY |
++--------+--------+--------------------------------------------------------------+--------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1  | -0.916 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[63]/D |           21 |        200 |          2.564 |          0.837 |        1.727 |
+| Path2  | -0.913 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[61]/D |           21 |        200 |          2.561 |          0.822 |        1.739 |
+| Path3  | -0.870 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[1][34]/D    |           10 |        200 |          2.518 |          0.721 |        1.797 |
+| Path4  | -0.861 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[6][56]/D    |           13 |        200 |          2.509 |          0.643 |        1.866 |
+| Path5  | -0.846 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[8][50]/D    |           12 |        200 |          2.494 |          0.691 |        1.803 |
+| Path6  | -0.839 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[62]/D |           21 |        200 |          2.487 |          0.808 |        1.679 |
+| Path7  | -0.836 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[0][34]/D    |           10 |        200 |          2.484 |          0.721 |        1.763 |
+| Path8  | -0.831 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[5][63]/D    |           13 |        200 |          2.480 |          0.703 |        1.777 |
+| Path9  | -0.831 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[4][55]/D    |           12 |        200 |          2.480 |          0.701 |        1.779 |
+| Path10 | -0.831 | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica/C | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[0][53]/D    |           12 |        200 |          2.480 |          0.689 |        1.791 |
++--------+--------+--------------------------------------------------------------+--------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +--------------------------------------------------------------+-------------------+
+    | Path1 Cells                                                  | Primitive Type    |
+    +--------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica   | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6            | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52           | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38           | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15       | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3    | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next[63]_i_1         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[63]         | REGISTER.SDR.FDRE |
+    +--------------------------------------------------------------+-------------------+
+
+    +--------------------------------------------------------------+-------------------+
+    | Path2 Cells                                                  | Primitive Type    |
+    +--------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica   | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6            | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52           | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38           | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15       | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3    | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next[61]_i_1         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[61]         | REGISTER.SDR.FDRE |
+    +--------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path3 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][34]_i_1          | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[1][34]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path4 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][56]_i_1         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[6][56]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path5 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][50]_i_1         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[8][50]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +--------------------------------------------------------------+-------------------+
+    | Path6 Cells                                                  | Primitive Type    |
+    +--------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica   | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6            | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52           | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38           | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15       | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3    | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5   | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[7]_i_2  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[15]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[23]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[31]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[39]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[47]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[55]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/carry_next_reg[63]_i_2 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next[62]_i_1         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/carry_next_reg[62]         | REGISTER.SDR.FDRE |
+    +--------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path7 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][34]_i_1          | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[0][34]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path8 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][63]_i_5 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_2          | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[5][63]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path9 Cells                                                | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][55]_i_1          | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[4][55]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+    +------------------------------------------------------------+-------------------+
+    | Path10 Cells                                               | Primitive Type    |
+    +------------------------------------------------------------+-------------------+
+    | compute_mm_U0/grp_rtl_model_fu_95/counter_k_reg[0]_replica | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][63]_i_6          | CLB.LUT.LUT2      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_52         | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[10][7]_i_38         | CLB.LUT.LUT5      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp[10][7]_i_15     | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][7]_i_3  | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][15]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][23]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][31]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][39]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][47]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/k64/temp_reg[10][55]_i_3 | CLB.CARRY.CARRY8  |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp[5][53]_i_1          | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/temp_reg[0][53]          | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------+-------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-------------------------------------------------------------------+
+| Report Type              | Report Location                                                   |
++--------------------------+-------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/mont_mult_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/mont_mult_failfast_routed.rpt                 |
+| status                   | impl/verilog/report/mont_mult_status_routed.rpt                   |
+| timing                   | impl/verilog/report/mont_mult_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/mont_mult_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/mont_mult_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/mont_mult_utilization_hierarchical_routed.rpt |
++--------------------------+-------------------------------------------------------------------+
+
+
