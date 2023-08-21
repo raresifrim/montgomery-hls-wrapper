@@ -1,0 +1,411 @@
+================================================================
+== Vivado RTL Synthesis Results
+================================================================
++ General Information:
+    * Date:            Sun Aug 20 00:51:00 +08 2023
+    * Version:         2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)
+    * Project:         mont_mult
+    * Solution:        solution1 (Vitis Kernel Flow Target)
+    * Product family:  virtexuplusHBM
+    * Target device:   xcu55c-fsvh2892-2L-e
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * RTL Synthesis target clock:  1.754 ns
+    * C-Synthesis target clock:    1.754 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     Flow_PerfOptimized_high
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== RTL Synthesis Resource Summary
+================================================================
+LUT:              12558
+FF:               15383
+DSP:              120
+BRAM:             42
+URAM:             0
+SRL:              4735
+
+
+================================================================
+== RTL Synthesis Timing Summary
+================================================================
+* Timing was met
++------------+-------------+
+| Timing     | Period (ns) |
++------------+-------------+
+| Target     | 1.754       |
+| Post-Route | 1.733       |
++------------+-------------+
+
+
+================================================================
+== RTL Synthesis Resources
+================================================================
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| Name                                           | LUT   | FF    | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source           |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| inst                                           | 12558 | 15383 | 120 | 42   |      |     |        |      |         |          |                  |
+|   (inst)                                       | 3     | 6     |     |      |      |     |        |      |         |          |                  |
+|   compute_mm_U0                                | 6246  | 7703  | 120 |      |      |     |        |      |         |          |                  |
+|     (compute_mm_U0)                            | 156   | 1637  |     |      |      |     |        |      |         |          |                  |
+|     grp_rtl_model_fu_95                        | 6090  | 6066  | 120 |      |      |     |        |      |         |          |                  |
+|       (grp_rtl_model_fu_95)                    | 1472  | 2552  |     |      |      |     |        |      |         |          |                  |
+|       mult384x32_inst                          | 4358  | 3222  | 110 |      |      |     |        |      |         |          |                  |
+|         add384_inst                            | 1212  |       | 8   |      |      |     |        |      |         |          |                  |
+|         genblk1[0].madd64_inst                 | 631   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[1].madd64_inst                 | 503   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[2].madd64_inst                 | 503   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[3].madd64_inst                 | 503   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[4].madd64_inst                 | 503   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[5].madd64_inst                 | 503   | 537   | 17  |      |      |     |        |      |         |          |                  |
+|           delayA10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA14                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA4                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayA9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB11                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB12                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB16                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB5                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB7                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB8                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayB9                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayC2                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP1                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP10                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP13                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP15                             |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP3                              |       |       |     |      |      |     |        |      |         |          |                  |
+|           delayP6                              |       |       |     |      |      |     |        |      |         |          |                  |
+|       mult64x64_inst                           | 260   | 292   | 10  |      |      |     |        |      |         |          |                  |
+|         (mult64x64_inst)                       |       |       | 10  |      |      |     |        |      |         |          |                  |
+|         delayA10                               | 13    | 13    |     |      |      |     |        |      |         |          |                  |
+|         delayA3                                |       | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayA4                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayA5                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayA6                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayA8                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayA9                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayB10                               | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayB3                                |       | 15    |     |      |      |     |        |      |         |          |                  |
+|         delayB5                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayB6                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayB7                                | 13    | 13    |     |      |      |     |        |      |         |          |                  |
+|         delayB8                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayB9                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayP1                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayP10                               | 13    | 13    |     |      |      |     |        |      |         |          |                  |
+|         delayP3                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|         delayP6                                | 17    | 17    |     |      |      |     |        |      |         |          |                  |
+|   control_s_axi_U                              | 425   | 281   |     |      |      |     |        |      |         |          |                  |
+|   entry_proc_U0                                |       | 1     |     |      |      |     |        |      |         |          |                  |
+|   gmem_a_m_axi_U                               | 1333  | 1635  |     | 13   |      |     |        |      |         |          |                  |
+|   gmem_b_m_axi_U                               | 1333  | 1635  |     | 13   |      |     |        |      |         |          |                  |
+|   gmem_result_m_axi_U                          | 1725  | 1587  |     | 16   |      |     |        |      |         |          |                  |
+|   inStream_A_U                                 | 234   | 397   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_A_U)                             | 12    | 11    |     |      |      |     |        |      |         |          |                  |
+|   inStream_B_U                                 | 234   | 397   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_B_U)                             | 12    | 11    |     |      |      |     |        |      |         |          |                  |
+|   outStream_U                                  | 231   | 396   |     |      |      |     |        |      |         |          |                  |
+|     (outStream_U)                              | 9     | 10    |     |      |      |     |        |      |         |          |                  |
+|   read_input_1_U0                              | 186   | 143   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_1_U0)                          | 110   | 106   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_1_Pipeline_mem_rd_fu_62     | 76    | 37    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_1_Pipeline_mem_rd_fu_62) | 13    | 35    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 63    | 2     |     |      |      |     |        |      |         |          |                  |
+|   read_input_U0                                | 188   | 144   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_U0)                            | 113   | 107   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_Pipeline_mem_rd_fu_82       | 75    | 37    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_Pipeline_mem_rd_fu_82)   | 9     | 35    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 66    | 2     |     |      |      |     |        |      |         |          |                  |
+|   result_c_U                                   | 126   | 237   |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | result_c | mont_mult.cpp:75 |
+|   size_c11_U                                   | 37    | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c11 | mont_mult.cpp:75 |
+|   size_c_U                                     | 36    | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c   | mont_mult.cpp:75 |
+|   start_for_compute_mm_U0_U                    | 4     | 4     |     |      |      |     |        |      |         |          |                  |
+|   start_for_write_result_U0_U                  | 13    | 5     |     |      |      |     |        |      |         |          |                  |
+|   write_result_U0                              | 204   | 676   |     |      |      |     |        |      |         |          |                  |
+|     (write_result_U0)                          | 136   | 255   |     |      |      |     |        |      |         |          |                  |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+
+
+================================================================
+== RTL Synthesis Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 0.96%  | OK     |
+| FD                                                        | 50%       | 0.59%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 0.90%  | OK     |
+| CARRY8                                                    | 25%       | 0.08%  | OK     |
+| MUXF7                                                     | 15%       | 0.06%  | OK     |
+| DSP                                                       | 80%       | 1.33%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 1.04%  | OK     |
+| URAM                                                      | 80%       | 0.00%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 1.19%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 24444     | 159    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.300ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.208ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== RTL Synthesis Timing Paths
+================================================================
+* Timing was met
++-------+-------+--------------------+--------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path  | SLACK | STARTPOINT PIN     | ENDPOINT PIN                                                                                                 | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |       |                    |                                                                                                              |              |            |                |          DELAY |        DELAY |
++-------+-------+--------------------+--------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | 0.021 | ap_rst_n_inv_reg/C | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[0].DSP48E2_inst/DSP_A_B_DATA_INST/RSTB |            0 |       6762 |          1.511 |          0.077 |        1.434 |
+| Path2 | 0.021 | ap_rst_n_inv_reg/C | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[1].DSP48E2_inst/DSP_A_B_DATA_INST/RSTB |            0 |       6762 |          1.511 |          0.077 |        1.434 |
+| Path3 | 0.021 | ap_rst_n_inv_reg/C | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[2].DSP48E2_inst/DSP_A_B_DATA_INST/RSTB |            0 |       6762 |          1.511 |          0.077 |        1.434 |
+| Path4 | 0.021 | ap_rst_n_inv_reg/C | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[3].DSP48E2_inst/DSP_A_B_DATA_INST/RSTB |            0 |       6762 |          1.511 |          0.077 |        1.434 |
+| Path5 | 0.021 | ap_rst_n_inv_reg/C | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[4].DSP48E2_inst/DSP_A_B_DATA_INST/RSTB |            0 |       6762 |          1.511 |          0.077 |        1.434 |
++-------+-------+--------------------+--------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | Path1 Cells                                                                                             | Primitive Type         |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | ap_rst_n_inv_reg                                                                                        | REGISTER.SDR.FDRE      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[0].DSP48E2_inst/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | Path2 Cells                                                                                             | Primitive Type         |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | ap_rst_n_inv_reg                                                                                        | REGISTER.SDR.FDRE      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[1].DSP48E2_inst/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | Path3 Cells                                                                                             | Primitive Type         |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | ap_rst_n_inv_reg                                                                                        | REGISTER.SDR.FDRE      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[2].DSP48E2_inst/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | Path4 Cells                                                                                             | Primitive Type         |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | ap_rst_n_inv_reg                                                                                        | REGISTER.SDR.FDRE      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[3].DSP48E2_inst/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | Path5 Cells                                                                                             | Primitive Type         |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+    | ap_rst_n_inv_reg                                                                                        | REGISTER.SDR.FDRE      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mult384x32_inst/add384_inst/genblk1[4].DSP48E2_inst/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +---------------------------------------------------------------------------------------------------------+------------------------+
+
+
+================================================================
+== RTL Synthesis Vivado Reports
+================================================================
++--------------------------+------------------------------------------------------------------+
+| Report Type              | Report Location                                                  |
++--------------------------+------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/mont_mult_design_analysis_synth.rpt          |
+| failfast                 | impl/verilog/report/mont_mult_failfast_synth.rpt                 |
+| timing                   | impl/verilog/report/mont_mult_timing_synth.rpt                   |
+| timing_paths             | impl/verilog/report/mont_mult_timing_paths_synth.rpt             |
+| utilization              | impl/verilog/report/mont_mult_utilization_synth.rpt              |
+| utilization_hierarchical | impl/verilog/report/mont_mult_utilization_hierarchical_synth.rpt |
++--------------------------+------------------------------------------------------------------+
+
+

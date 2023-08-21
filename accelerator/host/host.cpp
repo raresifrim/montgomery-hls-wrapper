@@ -23,7 +23,7 @@ inline int tvdiff(struct timeval *tv0, struct timeval *tv1)
 	return (tv1->tv_sec - tv0->tv_sec) * 1000000 + (tv1->tv_usec - tv0->tv_usec);
 }
 
-#define TEST_RUNS 5
+#define TEST_RUNS 1300000
 
 void init_data_mont_mult(std::vector<ap_uint<384>> &a,
 			   		     std::vector<ap_uint<384>> &b)
@@ -40,7 +40,7 @@ bool verify_mont_mult(ap_uint<384> *results)
 	bool match = true;
 	for (int i = 0; i < TEST_RUNS; i++)
 	{
-		//std::cout << std::hex << results[i] << " vs " << expected_results[i] << std::endl;
+		//std::cout << std::hex << results[i] << std::endl;
 		if (results[i] != ap_uint<384>("0x0D447CE29CB5923C505ED1427730BB5D8A7535B98BD3E9154BF819B573331B78B93D68FF2E725C9339C13E272FAAD997"))
 		{
 			match = false;
@@ -114,7 +114,7 @@ int benchmark(const char *argv)
 	mont_mult.setArg(3, buffer_oMM);
 	
 	ap_uint<384>* mma_input = (ap_uint<384>*)q.enqueueMapBuffer(buffer_iMMa, CL_TRUE, CL_MAP_WRITE, 0, sizeof(ap_uint<384>) * TEST_RUNS, NULL, NULL, &err);
-	ap_uint<384>* mmb_input = (ap_uint<384>*)q.enqueueMapBuffer(buffer_iMMa, CL_TRUE, CL_MAP_WRITE, 0, sizeof(ap_uint<384>) * TEST_RUNS, NULL, NULL, &err);
+	ap_uint<384>* mmb_input = (ap_uint<384>*)q.enqueueMapBuffer(buffer_iMMb, CL_TRUE, CL_MAP_WRITE, 0, sizeof(ap_uint<384>) * TEST_RUNS, NULL, NULL, &err);
 	ap_uint<384>* mmo_output = (ap_uint<384>*)q.enqueueMapBuffer(buffer_oMM, CL_TRUE, CL_MAP_READ, 0, sizeof(ap_uint<384>) * TEST_RUNS, NULL, NULL);
 	
 	std::copy(a.begin(), a.end(), mma_input);
@@ -141,23 +141,6 @@ int benchmark(const char *argv)
 
 	// Compare the device results with software results
 	match &= verify_mont_mult(mmo_output);
-
-
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	//FPGA and memory clean-up
-	std::cout << "FPGA Clean-up..." << std::endl;
-	//these are C++ wrappers so they heve their own destructors for clean-up
-	//clReleaseCommandQueue(q);
-	//clReleaseContext(context);
-	//clReleaseDevice(device);
-	//clReleaseKernel(mont_mult);
-	//clReleaseProgram(program);
-	a.clear();
-	b.clear();
-	free(mma_input);
-	free(mmb_input);
-	free(mmo_output);
-
 
 	return (match ? EXIT_SUCCESS : EXIT_FAILURE);
 }

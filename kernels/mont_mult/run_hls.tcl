@@ -34,13 +34,13 @@ open_solution -reset solution1 -flow_target vitis
 # Define technology and clock rate
 
 #ALVEO U55C PART
-#set_part {xcu55c-fsvh2892-2L-e}
+set_part {xcu55c-fsvh2892-2L-e}
 #VARIUM C1100 (U55N) PART
 #set_part {XCU55N-FSVH2892-2L-E}
 #ALVEO U250
-set_part {xcu250-figd2104-2L-e}
+#set_part {xcu250-figd2104-2L-e}
 
-create_clock -period "500MHz"
+create_clock -period "600MHz"
 
 # Set variable to select which steps to execute
 set hls_exec 3
@@ -62,7 +62,7 @@ if {$hls_exec == 1} {
 	# Run Synthesis and RTL implementation with design export and Exit
 	csynth_design	
 	config_export -vivado_impl_strategy Performance_ExtraTimingOpt
-    config_export -vivado_synth_strategy Flow_PerfOptimized_high
+        config_export -vivado_synth_strategy Flow_PerfOptimized_high
 	export_design -rtl verilog -flow impl -format xo -output ../mont_mult.xo
 } else {
 	# Default is to exit after setup
