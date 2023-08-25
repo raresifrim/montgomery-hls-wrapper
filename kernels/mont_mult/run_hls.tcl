@@ -40,7 +40,7 @@ set_part {xcu55c-fsvh2892-2L-e}
 #ALVEO U250
 #set_part {xcu250-figd2104-2L-e}
 
-create_clock -period "600MHz"
+create_clock -period "650MHz"
 
 # Set variable to select which steps to execute
 set hls_exec 3
