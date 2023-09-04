@@ -6,7 +6,7 @@
 
 source /tools/Xilinx/Vitis_HLS/2022.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running '/tools/Xilinx/Vitis_HLS/2022.1/bin/unwrapped/lnx64.o/vitis_hls'
-INFO: [HLS 200-10] For user 'rares' on host 'elrond' (Linux_x86_64 version 5.4.0-156-generic) on Tue Aug 29 13:36:48 +08 2023
+INFO: [HLS 200-10] For user 'rares' on host 'elrond' (Linux_x86_64 version 5.4.0-159-generic) on Mon Sep 04 18:02:59 +08 2023
 INFO: [HLS 200-10] On os Ubuntu 20.04.5 LTS
 INFO: [HLS 200-10] In directory '/home/rares/montgomery-hls-wrapper/kernels/mont_mult'
 Sourcing Tcl script 'run_hls.tcl'
@@ -32,3 +32,522 @@ INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: co
 INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
 INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
 INFO: [HLS 200-1510] Running: set_part xcu55c-fsvh2892-2L-e 
+INFO: [HLS 200-1611] Setting target device to 'xcu55c-fsvh2892-2L-e'
+INFO: [HLS 200-1510] Running: create_clock -period 650MHz 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 1.538ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+   Compiling ../../../../mont_mult_test.cpp in debug mode
+   Compiling ../../../../rtl_model.cpp in debug mode
+   Compiling ../../../../mont_mult.cpp in debug mode
+   Generating csim.exe
+
+TEST PASSED!
+
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 5.5 seconds. CPU system time: 0.59 seconds. Elapsed time: 8.91 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+WARNING: [HLS 200-40] Skipped source file 'rtl_model.json'. Source files must have extensions .c, .C, .cc, .cpp, .c++, .cp, or .cxx.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 453.676 MB.
+INFO: [HLS 200-10] Analyzing design file 'rtl_model.cpp' ... 
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+INFO: [HLS 207-4186] remove extraneous parentheses around the comparison to silence this warning (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+INFO: [HLS 207-4187] use '=' to turn this equality comparison into an assignment (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 207-4186] remove extraneous parentheses around the comparison to silence this warning (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 207-4187] use '=' to turn this equality comparison into an assignment (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 200-10] Analyzing design file 'mont_mult.cpp' ... 
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+INFO: [HLS 207-4186] remove extraneous parentheses around the comparison to silence this warning (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+INFO: [HLS 207-4187] use '=' to turn this equality comparison into an assignment (/usr/include/x86_64-linux-gnu/gmp.h:2142:345)
+WARNING: [HLS 207-4827] equality comparison with extraneous parentheses (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 207-4186] remove extraneous parentheses around the comparison to silence this warning (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 207-4187] use '=' to turn this equality comparison into an assignment (/usr/include/x86_64-linux-gnu/gmp.h:2142:383)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 11.02 seconds. CPU system time: 1.08 seconds. Elapsed time: 15.6 seconds; current allocated memory: 457.023 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 214-241] Aggregating maxi variable 'result' with compact=none mode in 512-bits (mont_mult.cpp:56:0)
+INFO: [HLS 214-241] Aggregating maxi variable 'b' with compact=none mode in 512-bits (mont_mult.cpp:56:0)
+INFO: [HLS 214-241] Aggregating maxi variable 'a' with compact=none mode in 512-bits (mont_mult.cpp:56:0)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 512 in loop 'mem_rd'(mont_mult.cpp:25:5) has been inferred on bundle 'gmem_a'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (mont_mult.cpp:25:5)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 512 in loop 'mem_rd'(mont_mult.cpp:25:5) has been inferred on bundle 'gmem_b'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (mont_mult.cpp:25:5)
+INFO: [HLS 214-115] Multiple burst writes of variable length and bit width 512 in loop 'mem_wr'(mont_mult.cpp:49:5) has been inferred on bundle 'gmem_result'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (mont_mult.cpp:49:5)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.unpack.none.i384.i512' into 'read_input(ap_uint<384>*, hls::stream<ap_uint<384>, 0>&, int) (.1.2.1)' (/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i384.s_struct.ap_uint<384>s' into 'read_input(ap_uint<384>*, hls::stream<ap_uint<384>, 0>&, int) (.1.2.1)' (/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.unpack.none.i384.i512' into 'read_input(ap_uint<384>*, hls::stream<ap_uint<384>, 0>&, int) (.1.1)' (/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i384.s_struct.ap_uint<384>s' into 'read_input(ap_uint<384>*, hls::stream<ap_uint<384>, 0>&, int) (.1.1)' (/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i384.s_struct.ap_uint<384>s' into 'compute_mm(hls::stream<ap_uint<384>, 0>&, hls::stream<ap_uint<384>, 0>&, hls::stream<ap_uint<384>, 0>&, int) (.1)' (/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/hls_stream_39.h:174:9)
+INFO: [HLS 214-131] Inlining function '_llvm.fpga.pack.none.i512.i384' into 'write_result(ap_uint<384>*, hls::stream<ap_uint<384>, 0>&, int) (.1)' (mont_mult.cpp:51:16)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4.41 seconds. CPU system time: 0.67 seconds. Elapsed time: 7.08 seconds; current allocated memory: 457.441 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 457.441 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.53 seconds; current allocated memory: 467.828 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 481.570 MB.
+INFO: [XFORM 203-510] Pipelining loop 'mem_wr' (mont_mult.cpp:49) in function 'write_result' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'mem_rd' (mont_mult.cpp:25) in function 'read_input.1' automatically.
+INFO: [XFORM 203-510] Pipelining loop 'mem_rd' (mont_mult.cpp:25) in function 'read_input' automatically.
+INFO: [XFORM 203-712] Applying dataflow to function 'mont_mult' (mont_mult.cpp:56:1), detected/extracted 5 process function(s): 
+	 'entry_proc'
+	 'read_input'
+	 'read_input.1'
+	 'compute_mm'
+	 'write_result'.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.12 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.14 seconds; current allocated memory: 508.215 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.1 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.14 seconds; current allocated memory: 586.012 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'mont_mult' ...
+WARNING: [SYN 201-103] Legalizing function name 'read_input.1_Pipeline_mem_rd' to 'read_input_1_Pipeline_mem_rd'.
+WARNING: [SYN 201-103] Legalizing function name 'read_input.1' to 'read_input_1'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.2 seconds; current allocated memory: 586.551 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 586.559 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_input_Pipeline_mem_rd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'mem_rd'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'mem_rd'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 587.656 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 587.656 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_input' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.14 seconds. CPU system time: 0 seconds. Elapsed time: 0.15 seconds; current allocated memory: 587.832 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.38 seconds. CPU system time: 0 seconds. Elapsed time: 0.38 seconds; current allocated memory: 587.832 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_input_1_Pipeline_mem_rd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'mem_rd'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'mem_rd'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 588.484 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 588.484 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'read_input_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.17 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 588.684 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.39 seconds. CPU system time: 0 seconds. Elapsed time: 0.38 seconds; current allocated memory: 588.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'rtl_model' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Skip scheduling the IP block.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 588.684 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 588.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'compute_mm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.6 seconds. CPU system time: 0 seconds. Elapsed time: 1.6 seconds; current allocated memory: 590.148 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 4.32 seconds. CPU system time: 0 seconds. Elapsed time: 4.32 seconds; current allocated memory: 595.137 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'write_result_Pipeline_mem_wr' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'mem_wr'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'mem_wr'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.58 seconds. CPU system time: 0 seconds. Elapsed time: 0.58 seconds; current allocated memory: 596.359 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 596.359 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'write_result' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.15 seconds. CPU system time: 0 seconds. Elapsed time: 0.15 seconds; current allocated memory: 596.676 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.33 seconds. CPU system time: 0 seconds. Elapsed time: 0.33 seconds; current allocated memory: 596.676 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'mont_mult' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-871] Estimated clock period (1.56137ns) exceeds the target (target clock period: 1.538ns, clock uncertainty: 0.41526ns, effective delay budget: 1.12274ns).
+Resolution: For help on HLS 200-871 see www.xilinx.com/cgi-bin/docs/rdoc?v=2022.1;t=hls+guidance;d=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'mont_mult' consists of the following:	s_axi read operation ('result_read', mont_mult.cpp:75) on port 'result' (mont_mult.cpp:75) [11]  (1 ns)
+	'call' operation ('_ln75', mont_mult.cpp:75) to 'entry_proc' [49]  (0.561 ns)
+
+Resolution: For help on HLS 200-1016 see www.xilinx.com/cgi-bin/docs/rdoc?v=2022.1;t=hls+guidance;d=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 597.215 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 597.215 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'entry_proc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 597.215 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_input_Pipeline_mem_rd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'read_input_Pipeline_mem_rd' pipeline 'mem_rd' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_Pipeline_mem_rd/m_axi_gmem_a_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_input_Pipeline_mem_rd'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 597.457 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_input' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_input'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 599.141 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_input_1_Pipeline_mem_rd' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'read_input_1_Pipeline_mem_rd' pipeline 'mem_rd' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'read_input_1_Pipeline_mem_rd/m_axi_gmem_b_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_input_1_Pipeline_mem_rd'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 600.180 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'read_input_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'read_input_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 601.812 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'rtl_model' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'rtl_model'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 602.480 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'compute_mm' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'compute_mm'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2.13 seconds. CPU system time: 0.02 seconds. Elapsed time: 2.14 seconds; current allocated memory: 649.578 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'write_result_Pipeline_mem_wr' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'write_result_Pipeline_mem_wr' pipeline 'mem_wr' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'write_result_Pipeline_mem_wr/m_axi_gmem_result_BREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'write_result_Pipeline_mem_wr'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.72 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.73 seconds; current allocated memory: 652.320 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'write_result' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'write_result'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 653.074 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'mont_mult' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/gmem_a' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/gmem_b' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/gmem_result' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/size' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/a' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/b' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'mont_mult/result' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'mont_mult' to 's_axilite & ap_ctrl_chain'.
+INFO: [RTGEN 206-100] Bundling port 'size', 'a', 'b', 'result' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'mont_mult'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 655.699 MB.
+INFO: [RTMG 210-285] Implementing FIFO 'result_c_U(mont_mult_fifo_w64_d4_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'size_c11_U(mont_mult_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'inStream_A_U(mont_mult_fifo_w384_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'inStream_B_U(mont_mult_fifo_w384_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'size_c_U(mont_mult_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'outStream_U(mont_mult_fifo_w384_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_write_result_U0_U(mont_mult_start_for_write_result_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_compute_mm_U0_U(mont_mult_start_for_compute_mm_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.72 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.77 seconds; current allocated memory: 660.426 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.08 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.11 seconds; current allocated memory: 667.207 MB.
+INFO: [VLOG 209-307] Generating Verilog RTL for mont_mult.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 400.00 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 29.85 seconds. CPU system time: 1.97 seconds. Elapsed time: 37.99 seconds; current allocated memory: 213.715 MB.
+INFO: [HLS 200-1510] Running: config_export -vivado_impl_strategy Performance_ExtraTimingOpt 
+INFO: [HLS 200-1510] Running: config_export -vivado_synth_strategy Flow_PerfOptimized_high 
+INFO: [HLS 200-1510] Running: config_export -vivado_phys_opt all 
+INFO: [HLS 200-1510] Running: export_design -rtl verilog -flow impl -format xo -output mont_mult.xo 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2022.1 (64-bit)
+  **** SW Build 3526262 on Mon Apr 18 15:47:01 MDT 2022
+  **** IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+ipx::create_core: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2541.934 ; gain = 0.023 ; free physical = 52798 ; free virtual = 124148
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2022.1/data/ip'.
+Running package_xo -xo_path /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult.xo -kernel_name mont_mult -kernel_xml /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/ip/../kernel/kernel.xml -kernel_files {/home/rares/montgomery-hls-wrapper/kernels/mont_mult/rtl_model.cpp /home/rares/montgomery-hls-wrapper/kernels/mont_mult/rtl_model.json /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult.cpp} -ip_directory /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/ip/ip_unzip_dir -design_xml /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/.autopilot/db/mont_mult.design.xml -debug_directory /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/.debug -hls_directory /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/ip/hls_files
+INFO: [Common 17-206] Exiting Vivado at Mon Sep  4 18:04:43 2023...
+INFO: [IMPL 213-8] Starting RTL evaluation using Vivado ...
+
+****** Vivado v2022.1 (64-bit)
+  **** SW Build 3526262 on Mon Apr 18 15:47:01 MDT 2022
+  **** IP Build 3524634 on Mon Apr 18 20:55:01 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source run_vivado.tcl
+# source ./settings.tcl
+## set top_module mont_mult
+## set language verilog
+## set family virtexuplushbm
+## set device xcu55c
+## set package -fsvh2892
+## set speed -2L-e
+## set clock ap_clk
+## set fsm_ext "off"
+## set add_io_buffers false ;
+# source -notrace ./extraction.tcl
+# set vivado_proj_name project
+# set vivado_proj_dir .
+# set target_device "${device}${package}${speed}"
+# set target_clk_period_ns "1.538"
+# set target_clk_freq_hz [expr {floor(1000 / $target_clk_period_ns) * 1000000}]
+# set ip_vlnv xilinx.com:hls:mont_mult:1.0
+# set ip_repo_path ../ip
+# set bd_design_name bd_0
+# set bd_inst_name hls_inst
+# set bd_props {}
+# set has_synth true
+# set synth_design_args {-directive sdx_optimization_effort_high}
+# set synth_dcp ""
+# set synth_props {STRATEGY Flow_PerfOptimized_high}
+# set has_impl 1
+# set impl_props {STRATEGY Performance_ExtraTimingOpt STEPS.PHYS_OPT_DESIGN.IS_ENABLED true STEPS.POST_ROUTE_PHYS_OPT_DESIGN.IS_ENABLED true}
+# set report_options [dict create]
+# dict set report_options report_level 2
+# dict set report_options report_max_paths 10
+# dict set report_options stdout_hls_reports 1
+# dict set report_options stdout_vivado_reports 0
+# dict set report_options hls_project mont_mult
+# dict set report_options hls_solution solution1
+# dict set report_options has_synth $has_synth
+# dict set report_options has_impl $has_impl
+# dict set report_options vivado_reportbasename $top_module
+# dict set report_options vivado_reportdir ./report
+# dict set report_options hls_impl_dir ..
+# dict set report_options hls_reportdir ../report/$language
+# dict set report_options target_clk_period $target_clk_period_ns
+# dict set report_options target_device $target_device
+# dict set report_options language $language
+# dict set report_options clock_name $clock
+# dict set report_options error_if_impl_timing_fails false
+# dict set report_options bindmodules {mont_mult_flow_control_loop_pipe_sequential_init mont_mult_fifo_w64_d4_S mont_mult_fifo_w32_d2_S mont_mult_fifo_w384_d4_A mont_mult_start_for_write_result_U0 mont_mult_start_for_compute_mm_U0 mont_mult_gmem_a_m_axi mont_mult_gmem_b_m_axi mont_mult_gmem_result_m_axi mont_mult_control_s_axi}
+# dict set report_options max_module_depth 7
+# create_project $vivado_proj_name $vivado_proj_dir -part $target_device -force
+# set_property target_language $language [current_project]
+# if { ![file exists $ip_repo_path] } {
+#   error "Cannot find packaged HLS IP"
+# }
+# set_property ip_repo_paths [file normalize $ip_repo_path] [current_project]
+# update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2022.1/data/ip'.
+# create_bd_design $bd_design_name
+Wrote  : </home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.srcs/sources_1/bd/bd_0/bd_0.bd> 
+# set cell_inst [create_bd_cell -type ip -vlnv $ip_vlnv $bd_inst_name]
+# if { [llength $bd_props] } { 
+#   set_property -dict $bd_props $cell_inst 
+# }
+# make_bd_pins_external $cell_inst
+# make_bd_intf_pins_external $cell_inst
+# set bd_clk_ports [get_bd_ports -filter {TYPE==clk}]
+# if { [llength $bd_clk_ports] && $target_clk_freq_hz ne "" } { 
+#   set_property CONFIG.FREQ_HZ $target_clk_freq_hz $bd_clk_ports 
+# }
+# foreach bd_port [get_bd_intf_ports] {
+#   set_property name [regsub {_0$} [get_property name $bd_port] {}] $bd_port
+# }
+# foreach bd_port [get_bd_ports -filter {INTF!=TRUE}] {
+#   set_property name [regsub {_0$} [get_property name $bd_port] {}] $bd_port
+# }
+# set s_axi_addr_width_min 32
+# foreach bd_port [get_bd_intf_ports -filter {MODE == "Slave" && VLNV =~ "xilinx.com:interface:aximm_rtl:*"}] {
+#   set bd_port_addr_width [get_property CONFIG.ADDR_WIDTH $bd_port]
+#   if { $bd_port_addr_width < $s_axi_addr_width_min } {
+#     puts "INFO: Updating $bd_port CONFIG.ADDR_WIDTH to $s_axi_addr_width_min"
+#     set_property CONFIG.ADDR_WIDTH $s_axi_addr_width_min $bd_port
+#   }
+# }
+INFO: Updating /s_axi_control CONFIG.ADDR_WIDTH to 32
+# set_msg_config -id {[BD 41-1265]} -severity {CRITICAL WARNING} -new_severity {INFO}
+# assign_bd_address
+Slave segment '/hls_inst/s_axi_control/Reg' is being assigned into address space '/s_axi_control' at <0x0000_0000 [ 64K ]>.
+Slave segment '/m_axi_gmem_a/Reg' is being assigned into address space '/hls_inst/Data_m_axi_gmem_a' at <0x44A0_0000 [ 64K ]>.
+Slave segment '/m_axi_gmem_b/Reg' is being assigned into address space '/hls_inst/Data_m_axi_gmem_b' at <0x44A0_0000 [ 64K ]>.
+Slave segment '/m_axi_gmem_result/Reg' is being assigned into address space '/hls_inst/Data_m_axi_gmem_result' at <0x44A0_0000 [ 64K ]>.
+WARNING: [BD 41-927] Following properties on pin /hls_inst/ap_clk have been updated from connected ip, but BD cell '/hls_inst' does not accept parameter changes, so they may not be synchronized with cell properties:
+	FREQ_HZ = 650000000.0 
+Please resolve any mismatches by directly setting properties on BD cell </hls_inst> to completely resolve these warnings.
+Wrote  : </home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.srcs/sources_1/bd/bd_0/bd_0.bd> 
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/synth/bd_0.v
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/sim/bd_0.v
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/hdl/bd_0_wrapper.v
+make_wrapper: Time (s): cpu = 00:00:03 ; elapsed = 00:00:07 . Memory (MB): peak = 2965.898 ; gain = 0.000 ; free physical = 52720 ; free virtual = 124124
+# set toprtl [make_wrapper -files [get_files ${bd_design_name}.bd] -top]
+# add_files -norecurse $toprtl
+# set top_inst_name [file root [file tail $toprtl]]
+# puts "Using BD top: $top_inst_name"
+Using BD top: bd_0_wrapper
+# set xdc_files [glob -nocomplain ./*.xdc]
+# if { [llength $xdc_files] } {
+#     add_files -fileset constrs_1 -norecurse $xdc_files
+# }
+# launch_runs synth_1 -scripts_only
+INFO: [BD 41-1662] The design 'bd_0.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/synth/bd_0.v
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/sim/bd_0.v
+Verilog Output written to : /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/hdl/bd_0_wrapper.v
+INFO: [BD 41-1029] Generation completed for the IP Integrator block hls_inst .
+Exporting to file /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/hw_handoff/bd_0.hwh
+Generated Hardware Definition File /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/synth/bd_0.hwdef
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+launch_runs: Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 3037.930 ; gain = 72.031 ; free physical = 52706 ; free virtual = 124119
+# foreach run [get_runs -filter {IS_SYNTHESIS == 1}] {
+#   reset_run [get_runs $run]
+# }
+# set_property XPM_LIBRARIES {XPM_MEMORY XPM_FIFO} [current_project]
+# hls_vivado_reports_setup $report_options
+TIMESTAMP: HLS-REPORT: initialize report directories: 2023-09-04 18:05:20 +08
+# if { $has_synth || $has_impl } {
+#   # synth properties setting
+#   set_property -name {STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS} -value {-mode out_of_context} -objects [get_runs synth_1]
+#   set ip_inst [get_ips -quiet ${bd_design_name}*${bd_inst_name}*]
+#   if { ![llength $ip_inst] } {
+#       error "Cannot find HLS IP instance: ${bd_design_name}*${bd_inst_name}*"
+#   }
+#   set synth_run [get_runs -filter {IS_SYNTHESIS == 1} ${ip_inst}*]
+#   if { ![llength $synth_run] } {
+#       error "Cannot find synth run for HLS IP: ${ip_inst}*"
+#   }
+# 
+#   if { [llength $synth_design_args] } {
+#       set_property -name {STEPS.SYNTH_DESIGN.ARGS.MORE OPTIONS} -value $synth_design_args -objects $synth_run
+#   }
+# 
+#   if { [llength $synth_props] } {
+#     set_property -dict $synth_props $synth_run
+#   }
+# 
+#   # launch run synth
+#   launch_runs synth_1
+#   wait_on_run synth_1
+#   # synth reports
+#   hls_vivado_reports_synth synth_1 $report_options
+#   if { $synth_dcp ne "" } {
+#     file mkdir [file dirname $synth_dcp]
+#     set run_dcp [glob -nocomplain [get_property DIRECTORY $synth_run]/*.dcp]
+#     if { [llength $run_dcp] != 1 } { error "Cannot find single dcp file for run $synth_run" }
+#     file copy -force $run_dcp $synth_dcp
+#   }
+# }
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Mon Sep  4 18:05:20 2023] Launched bd_0_hls_inst_0_synth_1...
+Run output will be captured here: /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.runs/bd_0_hls_inst_0_synth_1/runme.log
+[Mon Sep  4 18:05:20 2023] Launched synth_1...
+Run output will be captured here: /home/rares/montgomery-hls-wrapper/kernels/mont_mult/mont_mult/solution1/impl/verilog/project.runs/synth_1/runme.log
+[Mon Sep  4 18:05:20 2023] Waiting for synth_1 to finish...
+[Mon Sep  4 18:05:58 2023] synth_1 finished
+WARNING: [Vivado 12-8222] Failed run(s) : 'bd_0_hls_inst_0_synth_1'
+wait_on_runs: Time (s): cpu = 00:00:37 ; elapsed = 00:00:38 . Memory (MB): peak = 3037.930 ; gain = 0.000 ; free physical = 52597 ; free virtual = 124114
+TIMESTAMP: HLS-REPORT: synthesis open_run: 2023-09-04 18:05:58 +08
+INFO: HLS-REPORT: Opening synthesis design database: open_run synth_1
+ERROR: [Common 17-69] Command failed: Run 'synth_1' has not been launched. Unable to open
+INFO: [Common 17-206] Exiting Vivado at Mon Sep  4 18:05:58 2023...
+ERROR: [HLS 200-478] vivado returned an error 
+INFO: [HLS 200-111] Finished Command export_design CPU user time: 84.17 seconds. CPU system time: 9.42 seconds. Elapsed time: 116.34 seconds; current allocated memory: 8.941 MB.
+command 'ap_source' returned error code
+    while executing
+"source run_hls.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $arg] "
+
+INFO: [HLS 200-112] Total CPU user time: 125.43 seconds. Total CPU system time: 13.5 seconds. Total elapsed time: 182.02 seconds; peak allocated memory: 676.270 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Mon Sep  4 18:06:00 2023...
