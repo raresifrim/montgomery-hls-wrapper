@@ -45,14 +45,14 @@
 		"ap_ctrl_chain_protocol_continue":"ap_continue"
 	},
 	"rtl_performance":{
-		"latency":"801",
-		"II":"801"
+		"latency":"831",
+		"II":"52"
 	},
 	"rtl_resource_usage":{
-		"FF":"1724",
-		"LUT":"1544",
+		"FF":"33661",
+		"LUT":"14206",
 		"BRAM":"0",
 		"URAM":"0",
-		"DSP":"3"
+		"DSP":"48"
 	}
 }
