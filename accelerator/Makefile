@@ -99,7 +99,7 @@ xclbin: build
 
 ############################## Setting Rules for Binary Containers (Building Kernels) ##############################
 
-$(BUILD_DIR)/krnl_montgomery.xclbin: ../kernels/mont_mult.xo
+$(BUILD_DIR)/krnl_montgomery.xclbin: ../kernels/mont_mult/mont_mult.xo
 	mkdir -p $(BUILD_DIR)
 	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 650 --config conn.cfg  $(+)
 	v++ -p $(LINK_OUTPUT) $(VPP_FLAGS) -t $(TARGET) --platform $(PLATFORM) --package.out_dir $(PACKAGE_OUT) -o $(BUILD_DIR)/krnl_montgomery.xclbin

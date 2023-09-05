@@ -55,22 +55,22 @@ mem_wr:
 
 void mont_mult(unsigned int size, ap_uint<384>* a, ap_uint<384>* b, ap_uint<384>* result){
 
-        #pragma HLS INTERFACE m_axi port = a offset = slave bundle = gmem_a
-        #pragma HLS INTERFACE m_axi port = b offset = slave bundle = gmem_b
-        #pragma HLS INTERFACE m_axi port = result offset = slave bundle = gmem_result
+        #pragma HLS INTERFACE m_axi port=a bundle=gmem1 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        #pragma HLS INTERFACE m_axi port=b bundle=gmem2 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        #pragma HLS INTERFACE m_axi port=result bundle=gmem1 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        
         #pragma HLS INTERFACE s_axilite port = a bundle = control
         #pragma HLS INTERFACE s_axilite port = b bundle = control
         #pragma HLS INTERFACE s_axilite port = result bundle = control
         #pragma HLS INTERFACE s_axilite port = size bundle = control
         #pragma HLS INTERFACE s_axilite port = return bundle = control
 
-
         static hls::stream<ap_uint<384>> inStream_A("input_stream_A");
         static hls::stream<ap_uint<384>> inStream_B("input_stream_B");
         static hls::stream<ap_uint<384>> outStream("output_stream");
-        #pragma HLS STREAM variable = inStream_A depth = 4 //depth of should be enough
-        #pragma HLS STREAM variable = inStream_B depth = 4 //as the multiplier takes half of us
-        #pragma HLS STREAM variable = outStream depth = 4
+        #pragma HLS STREAM variable = inStream_A depth = 8 //depth of 8 should be enough
+        #pragma HLS STREAM variable = inStream_B depth = 8 //as the multiplier takes half of us to complete as new job
+        #pragma HLS STREAM variable = outStream depth = 8
 
         #pragma HLS dataflow
         // dataflow pragma instruct compiler to run following three APIs in parallel
