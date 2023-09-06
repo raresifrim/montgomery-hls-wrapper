@@ -1,0 +1,329 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Wed Sep 06 10:21:18 CST 2023
+    * Version:         2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)
+    * Project:         mont_mult
+    * Solution:        solution1 (Vitis Kernel Flow Target)
+    * Product family:  virtexuplusHBM
+    * Target device:   xcu55c-fsvh2892-2L-e
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  1.538 ns
+    * C-Synthesis target clock:    1.538 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     Flow_PerfOptimized_high
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  Performance_ExtraTimingOpt
+    * config_export -vivado_phys_opt:       all
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              17000
+FF:               36959
+DSP:              60
+BRAM:             108
+URAM:             0
+SRL:              2062
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 1.538       |
+| Post-Synthesis | 1.918       |
+| Post-Route     | 2.212       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| Name                                           | LUT   | FF    | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source           |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+| inst                                           | 17000 | 36959 | 60  | 108  |      |     |        |      |         |          |                  |
+|   (inst)                                       | 3     | 120   |     |      |      |     |        |      |         |          |                  |
+|   compute_mm_U0                                | 10404 | 29103 | 60  |      |      |     |        |      |         |          |                  |
+|     (compute_mm_U0)                            | 199   | 1872  |     |      |      |     |        |      |         |          |                  |
+|     grp_rtl_model_fu_95                        | 10205 | 27231 | 60  |      |      |     |        |      |         |          |                  |
+|       mont_mult384                             | 10205 | 27231 | 60  |      |      |     |        |      |         |          |                  |
+|         first_stage                            | 500   | 2647  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[10].n_stage                    | 879   | 2013  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[1].n_stage                     | 878   | 2587  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[2].n_stage                     | 889   | 2522  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[3].n_stage                     | 892   | 2461  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[4].n_stage                     | 892   | 2396  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[5].n_stage                     | 873   | 2336  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[6].n_stage                     | 894   | 2281  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[7].n_stage                     | 869   | 2206  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[8].n_stage                     | 892   | 2145  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         genblk1[9].n_stage                     | 871   | 2074  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|         last_stage                             | 877   | 1563  | 5   |      |      |     |        |      |         |          |                  |
+|           maddcarry32_inst                     |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayDone                          |       |       |     |      |      |     |        |      |         |          |                  |
+|             delayStart                         |       |       |     |      |      |     |        |      |         |          |                  |
+|             madd32_inst                        |       |       |     |      |      |     |        |      |         |          |                  |
+|   control_s_axi_U                              | 374   | 298   |     |      |      |     |        |      |         |          |                  |
+|   entry_proc_U0                                |       | 1     |     |      |      |     |        |      |         |          |                  |
+|   gmem_a_m_axi_U                               | 1215  | 1567  |     | 46   |      |     |        |      |         |          |                  |
+|   gmem_b_m_axi_U                               | 1244  | 1541  |     | 46   |      |     |        |      |         |          |                  |
+|   gmem_result_m_axi_U                          | 2271  | 1666  |     | 16   |      |     |        |      |         |          |                  |
+|   inStream_A_U                                 | 236   | 401   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_A_U)                             | 13    | 14    |     |      |      |     |        |      |         |          |                  |
+|   inStream_B_U                                 | 236   | 401   |     |      |      |     |        |      |         |          |                  |
+|     (inStream_B_U)                             | 12    | 14    |     |      |      |     |        |      |         |          |                  |
+|   outStream_U                                  | 235   | 400   |     |      |      |     |        |      |         |          |                  |
+|     (outStream_U)                              | 12    | 13    |     |      |      |     |        |      |         |          |                  |
+|   read_input_1_U0                              | 204   | 192   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_1_U0)                          | 108   | 115   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_1_Pipeline_mem_rd_fu_62     | 96    | 77    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_1_Pipeline_mem_rd_fu_62) | 15    | 75    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 81    | 2     |     |      |      |     |        |      |         |          |                  |
+|   read_input_U0                                | 213   | 180   |     |      |      |     |        |      |         |          |                  |
+|     (read_input_U0)                            | 109   | 112   |     |      |      |     |        |      |         |          |                  |
+|     grp_read_input_Pipeline_mem_rd_fu_84       | 104   | 68    |     |      |      |     |        |      |         |          |                  |
+|       (grp_read_input_Pipeline_mem_rd_fu_84)   | 17    | 66    |     |      |      |     |        |      |         |          |                  |
+|       flow_control_loop_pipe_sequential_init_U | 87    | 2     |     |      |      |     |        |      |         |          |                  |
+|   result_c_U                                   | 68    | 237   |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | result_c | mont_mult.cpp:75 |
+|   size_c11_U                                   | 37    | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c11 | mont_mult.cpp:75 |
+|   size_c_U                                     | 36    | 68    |     |      |      |     |        |      |         |          |                  |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c   | mont_mult.cpp:75 |
+|   start_for_compute_mm_U0_U                    | 6     | 4     |     |      |      |     |        |      |         |          |                  |
+|   start_for_write_result_U0_U                  | 12    | 5     |     |      |      |     |        |      |         |          |                  |
+|   write_result_U0                              | 214   | 707   |     |      |      |     |        |      |         |          |                  |
+|     (write_result_U0)                          | 96    | 255   |     |      |      |     |        |      |         |          |                  |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+------------------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 1.30%  | OK     |
+| FD                                                        | 50%       | 1.42%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 0.45%  | OK     |
+| CARRY8                                                    | 25%       | 0.06%  | OK     |
+| MUXF7                                                     | 15%       | 0.20%  | OK     |
+| DSP                                                       | 80%       | 0.66%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 2.68%  | OK     |
+| URAM                                                      | 80%       | 0.00%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 1.67%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 24444     | 2050   | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.300ns)         | 0         | 46     | REVIEW |
+| Number of paths above max Net budgeting (0.208ns)         | 0         | 46     | REVIEW |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was NOT met
++--------+--------+----------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path   |  SLACK | STARTPOINT PIN                                                                   | ENDPOINT PIN                                                                         | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|        |        |                                                                                  |                                                                                      |              |            |                |          DELAY |        DELAY |
++--------+--------+----------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1  | -0.674 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica/C                                  | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][27]/CE |            2 |        185 |          2.110 |          0.294 |        1.816 |
+| Path2  | -0.634 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica/C                                  | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][31]/CE |            2 |        185 |          2.069 |          0.294 |        1.775 |
+| Path3  | -0.625 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica/C                                  | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][8]/CE  |            2 |        185 |          2.060 |          0.294 |        1.766 |
+| Path4  | -0.614 | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg/C | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_9/ENBWREN                     |            4 |         73 |          1.786 |          0.378 |        1.408 |
+| Path5  | -0.598 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37/C                               | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[16]/CE  |            2 |        284 |          2.032 |          0.240 |        1.792 |
+| Path6  | -0.598 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37/C                               | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[7]/CE   |            2 |        284 |          2.032 |          0.240 |        1.792 |
+| Path7  | -0.598 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37/C                               | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[9]/CE   |            2 |        284 |          2.032 |          0.240 |        1.792 |
+| Path8  | -0.592 | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg/C | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_8/ENBWREN                     |            4 |         73 |          1.764 |          0.378 |        1.386 |
+| Path9  | -0.591 | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg/C | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_13/ENBWREN                    |            4 |         73 |          1.763 |          0.378 |        1.385 |
+| Path10 | -0.589 | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica/C                                  | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[3][4]/CE  |            2 |        185 |          2.024 |          0.270 |        1.754 |
++--------+--------+----------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | Path1 Cells                                                                                                          | Primitive Type    |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica                                                                        | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[7][31]_i_3__5      | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[4][31]_i_1__4_comp | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][27]                                    | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | Path2 Cells                                                                                                          | Primitive Type    |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica                                                                        | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[7][31]_i_3__5      | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[4][31]_i_1__4_comp | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][31]                                    | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | Path3 Cells                                                                                                          | Primitive Type    |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica                                                                        | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[7][31]_i_3__5      | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[4][31]_i_1__4_comp | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[4][8]                                     | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------------------------------+-------------------+
+
+    +-----------------------------------------------------------------------------------+------------------------+
+    | Path4 Cells                                                                       | Primitive Type         |
+    +-----------------------------------------------------------------------------------+------------------------+
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg    | REGISTER.SDR.FDRE      |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_3__0                | CLB.LUT.LUT2           |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_2__0_replica_rewire | CLB.LUT.LUT5           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_4_replica_rewire       | CLB.LUT.LUT4           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_1                      | CLB.LUT.LUT2           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_9                          | BLOCKRAM.BRAM.RAMB36E2 |
+    +-----------------------------------------------------------------------------------+------------------------+
+
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | Path5 Cells                                                                                  | Primitive Type    |
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37                                             | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/a_ireg[383]_i_1__4_replica | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_c[31]_i_1__4          | CLB.LUT.LUT4      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[16]             | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------+-------------------+
+
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | Path6 Cells                                                                                  | Primitive Type    |
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37                                             | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/a_ireg[383]_i_1__4_replica | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_c[31]_i_1__4          | CLB.LUT.LUT4      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[7]              | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------+-------------------+
+
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | Path7 Cells                                                                                  | Primitive Type    |
+    +----------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica_37                                             | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/a_ireg[383]_i_1__4_replica | CLB.LUT.LUT3      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_c[31]_i_1__4          | CLB.LUT.LUT4      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/limb_b_reg[9]              | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------+-------------------+
+
+    +-----------------------------------------------------------------------------------+------------------------+
+    | Path8 Cells                                                                       | Primitive Type         |
+    +-----------------------------------------------------------------------------------+------------------------+
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg    | REGISTER.SDR.FDRE      |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_3__0                | CLB.LUT.LUT2           |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_2__0_replica_rewire | CLB.LUT.LUT5           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_4_replica_rewire       | CLB.LUT.LUT4           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_1                      | CLB.LUT.LUT2           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_8                          | BLOCKRAM.BRAM.RAMB36E2 |
+    +-----------------------------------------------------------------------------------+------------------------+
+
+    +-----------------------------------------------------------------------------------+------------------------+
+    | Path9 Cells                                                                       | Primitive Type         |
+    +-----------------------------------------------------------------------------------+------------------------+
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/ap_enable_reg_pp0_iter1_reg    | REGISTER.SDR.FDRE      |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_3__0                | CLB.LUT.LUT2           |
+    | read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/dout_vld_i_2__0_replica_rewire | CLB.LUT.LUT5           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_4_replica_rewire       | CLB.LUT.LUT4           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0_i_1                      | CLB.LUT.LUT2           |
+    | gmem_a_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_13                         | BLOCKRAM.BRAM.RAMB36E2 |
+    +-----------------------------------------------------------------------------------+------------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------+-------------------+
+    | Path10 Cells                                                                                                           | Primitive Type    |
+    +------------------------------------------------------------------------------------------------------------------------+-------------------+
+    | compute_mm_U0/ap_CS_fsm_reg[579]_fret_replica                                                                          | REGISTER.SDR.FDRE |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[7][31]_i_3__5        | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/maddcarry32_inst/delayDone/temp[3][31]_i_1__4_rewire | CLB.LUT.LUT6      |
+    | compute_mm_U0/grp_rtl_model_fu_95/mont_mult384/genblk1[6].n_stage/temp_reg[3][4]                                       | REGISTER.SDR.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------+-------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-------------------------------------------------------------------+
+| Report Type              | Report Location                                                   |
++--------------------------+-------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/mont_mult_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/mont_mult_failfast_routed.rpt                 |
+| status                   | impl/verilog/report/mont_mult_status_routed.rpt                   |
+| timing                   | impl/verilog/report/mont_mult_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/mont_mult_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/mont_mult_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/mont_mult_utilization_hierarchical_routed.rpt |
++--------------------------+-------------------------------------------------------------------+
+
+
