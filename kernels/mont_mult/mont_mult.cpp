@@ -55,9 +55,9 @@ mem_wr:
 
 void mont_mult(unsigned int size, ap_uint<384>* a, ap_uint<384>* b, ap_uint<384>* result){
 
-        #pragma HLS INTERFACE m_axi port=a bundle=gmem1 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
-        #pragma HLS INTERFACE m_axi port=b bundle=gmem2 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
-        #pragma HLS INTERFACE m_axi port=result bundle=gmem1 num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        #pragma HLS INTERFACE m_axi port=a bundle=gmem_a num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        #pragma HLS INTERFACE m_axi port=b bundle=gmem_b num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
+        #pragma HLS INTERFACE m_axi port=result bundle=gmem_result num_write_outstanding=32 max_write_burst_length=64 num_read_outstanding=32 max_read_burst_length=64 offset=slave
         
         #pragma HLS INTERFACE s_axilite port = a bundle = control
         #pragma HLS INTERFACE s_axilite port = b bundle = control

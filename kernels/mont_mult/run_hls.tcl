@@ -64,7 +64,9 @@ if {$hls_exec == 1} {
 	config_export -vivado_impl_strategy Performance_ExtraTimingOpt
     config_export -vivado_synth_strategy Flow_PerfOptimized_high
 	config_export -vivado_phys_opt all
-	export_design -format xo -output mont_mult.xo
+#	export_design -format xo -output mont_mult.xo
+	export_design -flow impl -format xo -output mont_mult.xo 
+
 } else {
 	# Default is to exit after setup
 	csynth_design

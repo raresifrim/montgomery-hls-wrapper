@@ -10,7 +10,7 @@ module rtl_model(
     );
     
     mont_mult384_dsp_pipe#(
-        .WORD_SIZE(24)
+        .WORD_SIZE(64)
     )
     mont_mult384(
         ap_clk, ap_rst, 
@@ -25,7 +25,7 @@ endmodule
 
 
 module mont_mult384_pipe_stage_first #(
-        parameter WORD_SIZE = 24
+        parameter WORD_SIZE = 64
 )(
         input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
@@ -262,7 +262,7 @@ endmodule
 
 
 module mont_mult384_pipe_stage_n #(
-        parameter WORD_SIZE = 24,
+        parameter WORD_SIZE = 64,
         parameter STAGE_NUMBER = 1 //stage number starts from 1
 )(
         input  ap_clk, ap_rst, 
@@ -501,7 +501,7 @@ endmodule
 
 
 module mont_mult384_pipe_stage_last #(
-        parameter WORD_SIZE = 24
+        parameter WORD_SIZE = 64
      
 )(      input  ap_clk, ap_rst, 
         input  ap_ce, ap_start, ap_continue,
