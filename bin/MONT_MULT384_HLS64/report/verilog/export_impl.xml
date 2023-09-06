@@ -1,0 +1,350 @@
+<profile>
+  <RunData>
+    <RUN_TYPE>impl</RUN_TYPE>
+    <VIVADO_VERSION>v.2022.1</VIVADO_VERSION>
+    <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+  </RunData>
+  <TimingReport>
+    <TargetClockPeriod>1.538</TargetClockPeriod>
+    <AchievedClockPeriod>2.308</AchievedClockPeriod>
+    <CLOCK_NAME>ap_clk</CLOCK_NAME>
+    <CP_FINAL>2.308</CP_FINAL>
+    <CP_ROUTE>2.308</CP_ROUTE>
+    <CP_SYNTH>2.249</CP_SYNTH>
+    <CP_TARGET>1.538</CP_TARGET>
+    <SLACK_FINAL>-0.770</SLACK_FINAL>
+    <SLACK_ROUTE>-0.770</SLACK_ROUTE>
+    <SLACK_SYNTH>-0.711</SLACK_SYNTH>
+    <TIMING_MET>FALSE</TIMING_MET>
+    <TNS_FINAL>-1930.505</TNS_FINAL>
+    <TNS_ROUTE>-1930.505</TNS_ROUTE>
+    <TNS_SYNTH>-508.006</TNS_SYNTH>
+    <WNS_FINAL>-0.770</WNS_FINAL>
+    <WNS_ROUTE>-0.770</WNS_ROUTE>
+    <WNS_SYNTH>-0.711</WNS_SYNTH>
+  </TimingReport>
+  <AreaReport>
+    <Resources>
+      <BRAM>108</BRAM>
+      <CLB>3999</CLB>
+      <DSP>42</DSP>
+      <FF>18861</FF>
+      <LATCH>0</LATCH>
+      <LUT>13076</LUT>
+      <SRL>2038</SRL>
+      <URAM>0</URAM>
+    </Resources>
+    <AvailableResources>
+      <BRAM>4032</BRAM>
+      <CLB>162960</CLB>
+      <DSP>9024</DSP>
+      <FF>2607360</FF>
+      <LUT>1303680</LUT>
+      <URAM>960</URAM>
+    </AvailableResources>
+  </AreaReport>
+  <RtlModules>
+    <RtlModule CELL="inst" DEPTH="0" IS_TOP="1" TYPE="function" MODULENAME="mont_mult" DISPNAME="inst" RTLNAME="mont_mult">
+      <SubModules count="17">compute_mm_U0 control_s_axi_U entry_proc_U0 gmem_a_m_axi_U gmem_b_m_axi_U gmem_result_m_axi_U inStream_A_U inStream_B_U outStream_U read_input_1_U0 read_input_U0 result_c_U size_c11_U size_c_U start_for_compute_mm_U0_U start_for_write_result_U0_U write_result_U0</SubModules>
+      <Resources BRAM="108" DSP="42" FF="18861" LUT="13076"/>
+      <LocalResources FF="56" LUT="3"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0" DEPTH="1" TYPE="function" MODULENAME="compute_mm" DISPNAME="compute_mm_U0" RTLNAME="mont_mult_compute_mm">
+      <SubModules count="1">grp_rtl_model_fu_87</SubModules>
+      <Resources DSP="42" FF="11284" LUT="6590"/>
+      <LocalResources FF="869" LUT="24"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87" DEPTH="2" TYPE="function" MODULENAME="rtl_model" DISPNAME="grp_rtl_model_fu_87" RTLNAME="mont_mult_rtl_model">
+      <SubModules count="18">add_128ns_128ns_128_5_1_U37 add_128ns_128ns_128_5_1_U46 add_64ns_64ns_64_2_1_U38 add_64ns_64ns_64_2_1_U47 add_65ns_65ns_65_5_1_U36 add_65ns_65ns_65_5_1_U45 grp_rtl_model_Pipeline_VITIS_LOOP_34_1_fu_1564 lshr_384ns_9ns_384_6_1_U31 lshr_384ns_9ns_384_6_1_U32 lshr_384ns_9ns_384_6_1_U41 mul_64ns_64ns_128_5_1_U35 mul_64ns_64ns_128_5_1_U44 mul_64s_64s_64_5_1_U40 mux_114_64_1_1_U34 mux_114_64_1_1_U43 mux_63_64_1_1_U33 mux_63_64_1_1_U39 mux_63_64_1_1_U42</SubModules>
+      <Resources DSP="42" FF="10415" LUT="6566"/>
+      <LocalResources FF="4959" LUT="2935"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_128ns_128ns_128_5_1_U37" BINDMODULE="mont_mult_add_128ns_128ns_128_5_1" DEPTH="3" TYPE="resource" MODULENAME="add_128ns_128ns_128_5_1" DISPNAME="add_128ns_128ns_128_5_1_U37" RTLNAME="mont_mult_add_128ns_128ns_128_5_1">
+      <Resources FF="570" LUT="67"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="3" ID="" IMPL="dsp" LATENCY="0" LOOP="VITIS_LOOP_46_3" OPTYPE="add" PRAGMA="yes" RTLNAME="add_128ns_128ns_128_5_1_U37" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541" URAM="0" VARIABLE="ret_V"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_128ns_128ns_128_5_1_U46" BINDMODULE="mont_mult_add_128ns_128ns_128_5_1" DEPTH="3" TYPE="resource" MODULENAME="add_128ns_128ns_128_5_1" DISPNAME="add_128ns_128ns_128_5_1_U46" RTLNAME="mont_mult_add_128ns_128ns_128_5_1">
+      <Resources FF="570" LUT="67"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="3" ID="" IMPL="dsp" LATENCY="0" LOOP="VITIS_LOOP_59_4" OPTYPE="add" PRAGMA="yes" RTLNAME="add_128ns_128ns_128_5_1_U46" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541" URAM="0" VARIABLE="ret_V_5"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_64ns_64ns_64_2_1_U38" BINDMODULE="mont_mult_add_64ns_64ns_64_2_1" DEPTH="3" TYPE="resource" MODULENAME="add_64ns_64ns_64_2_1" DISPNAME="add_64ns_64ns_64_2_1_U38" RTLNAME="mont_mult_add_64ns_64ns_64_2_1">
+      <Resources FF="97" LUT="64"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="1" LOOP="VITIS_LOOP_42_2" OPTYPE="add" PRAGMA="" RTLNAME="add_64ns_64ns_64_2_1_U38" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:232" URAM="0" VARIABLE="add_ln232"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_64ns_64ns_64_2_1_U47" BINDMODULE="mont_mult_add_64ns_64ns_64_2_1" DEPTH="3" TYPE="resource" MODULENAME="add_64ns_64ns_64_2_1" DISPNAME="add_64ns_64ns_64_2_1_U47" RTLNAME="mont_mult_add_64ns_64ns_64_2_1">
+      <Resources FF="97" LUT="64"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="1" LOOP="VITIS_LOOP_42_2" OPTYPE="add" PRAGMA="" RTLNAME="add_64ns_64ns_64_2_1_U47" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:232" URAM="0" VARIABLE="add_ln232_1"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_65ns_65ns_65_5_1_U36" BINDMODULE="mont_mult_add_65ns_65ns_65_5_1" DEPTH="3" TYPE="resource" MODULENAME="add_65ns_65ns_65_5_1" DISPNAME="add_65ns_65ns_65_5_1_U36" RTLNAME="mont_mult_add_65ns_65ns_65_5_1">
+      <Resources FF="386" LUT="64"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="2" ID="" IMPL="dsp" LATENCY="0" LOOP="VITIS_LOOP_46_3" OPTYPE="add" PRAGMA="yes" RTLNAME="add_65ns_65ns_65_5_1_U36" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541" URAM="0" VARIABLE="ret_V_7"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/add_65ns_65ns_65_5_1_U45" BINDMODULE="mont_mult_add_65ns_65ns_65_5_1" DEPTH="3" TYPE="resource" MODULENAME="add_65ns_65ns_65_5_1" DISPNAME="add_65ns_65ns_65_5_1_U45" RTLNAME="mont_mult_add_65ns_65ns_65_5_1">
+      <Resources FF="386" LUT="64"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="2" ID="" IMPL="dsp" LATENCY="0" LOOP="VITIS_LOOP_59_4" OPTYPE="add" PRAGMA="yes" RTLNAME="add_65ns_65ns_65_5_1_U45" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541" URAM="0" VARIABLE="ret_V_9"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/grp_rtl_model_Pipeline_VITIS_LOOP_34_1_fu_1564" DEPTH="3" TYPE="function" MODULENAME="rtl_model_Pipeline_VITIS_LOOP_34_1" DISPNAME="grp_rtl_model_Pipeline_VITIS_LOOP_34_1_fu_1564" RTLNAME="mont_mult_rtl_model_Pipeline_VITIS_LOOP_34_1">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="785" LUT="929"/>
+      <LocalResources FF="783" LUT="773"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/grp_rtl_model_Pipeline_VITIS_LOOP_34_1_fu_1564/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="4" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="156"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/lshr_384ns_9ns_384_6_1_U31" BINDMODULE="mont_mult_lshr_384ns_9ns_384_6_1" DEPTH="3" TYPE="rtl" MODULENAME="lshr_384ns_9ns_384_6_1" DISPNAME="lshr_384ns_9ns_384_6_1_U31" RTLNAME="mont_mult_lshr_384ns_9ns_384_6_1">
+      <Resources FF="838" LUT="320"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/lshr_384ns_9ns_384_6_1_U32" BINDMODULE="mont_mult_lshr_384ns_9ns_384_6_1" DEPTH="3" TYPE="rtl" MODULENAME="lshr_384ns_9ns_384_6_1" DISPNAME="lshr_384ns_9ns_384_6_1_U32" RTLNAME="mont_mult_lshr_384ns_9ns_384_6_1">
+      <Resources FF="838" LUT="320"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/lshr_384ns_9ns_384_6_1_U41" BINDMODULE="mont_mult_lshr_384ns_9ns_384_6_1" DEPTH="3" TYPE="rtl" MODULENAME="lshr_384ns_9ns_384_6_1" DISPNAME="lshr_384ns_9ns_384_6_1_U41" RTLNAME="mont_mult_lshr_384ns_9ns_384_6_1">
+      <Resources FF="450" LUT="230"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35" BINDMODULE="mont_mult_mul_64ns_64ns_128_5_1" DEPTH="3" TYPE="resource" MODULENAME="mul_64ns_64ns_128_5_1" DISPNAME="mul_64ns_64ns_128_5_1_U35" RTLNAME="mont_mult_mul_64ns_64ns_128_5_1">
+      <Resources DSP="16" FF="179" LUT="254"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="15" ID="" IMPL="dsp" LATENCY="4" LOOP="VITIS_LOOP_46_3" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_64ns_64ns_128_5_1_U35" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1540" URAM="0" VARIABLE="ret_V_6"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U44" BINDMODULE="mont_mult_mul_64ns_64ns_128_5_1" DEPTH="3" TYPE="resource" MODULENAME="mul_64ns_64ns_128_5_1" DISPNAME="mul_64ns_64ns_128_5_1_U44" RTLNAME="mont_mult_mul_64ns_64ns_128_5_1">
+      <Resources DSP="16" FF="179" LUT="249"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="15" ID="" IMPL="dsp" LATENCY="4" LOOP="VITIS_LOOP_59_4" OPTYPE="mul" PRAGMA="yes" RTLNAME="mul_64ns_64ns_128_5_1_U44" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1540" URAM="0" VARIABLE="ret_V_8"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mul_64s_64s_64_5_1_U40" BINDMODULE="mont_mult_mul_64s_64s_64_5_1" DEPTH="3" TYPE="resource" MODULENAME="mul_64s_64s_64_5_1" DISPNAME="mul_64s_64s_64_5_1_U40" RTLNAME="mont_mult_mul_64s_64s_64_5_1">
+      <Resources DSP="10" FF="81" LUT="43"/>
+      <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="10" ID="" IMPL="auto" LATENCY="4" LOOP="VITIS_LOOP_42_2" OPTYPE="mul" PRAGMA="" RTLNAME="mul_64s_64s_64_5_1_U40" SOURCE="/tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:232" URAM="0" VARIABLE="m"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mux_114_64_1_1_U34" BINDMODULE="mont_mult_mux_114_64_1_1" DEPTH="3" TYPE="rtl" MODULENAME="mux_114_64_1_1" DISPNAME="mux_114_64_1_1_U34" RTLNAME="mont_mult_mux_114_64_1_1">
+      <Resources LUT="256"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mux_114_64_1_1_U43" BINDMODULE="mont_mult_mux_114_64_1_1" DEPTH="3" TYPE="rtl" MODULENAME="mux_114_64_1_1" DISPNAME="mux_114_64_1_1_U43" RTLNAME="mont_mult_mux_114_64_1_1">
+      <Resources LUT="256"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mux_63_64_1_1_U33" BINDMODULE="mont_mult_mux_63_64_1_1" DEPTH="3" TYPE="rtl" MODULENAME="mux_63_64_1_1" DISPNAME="mux_63_64_1_1_U33" RTLNAME="mont_mult_mux_63_64_1_1">
+      <Resources LUT="128"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mux_63_64_1_1_U39" BINDMODULE="mont_mult_mux_63_64_1_1" DEPTH="3" TYPE="rtl" MODULENAME="mux_63_64_1_1" DISPNAME="mux_63_64_1_1_U39" RTLNAME="mont_mult_mux_63_64_1_1">
+      <Resources LUT="128"/>
+    </RtlModule>
+    <RtlModule CELL="inst/compute_mm_U0/grp_rtl_model_fu_87/mux_63_64_1_1_U42" BINDMODULE="mont_mult_mux_63_64_1_1" DEPTH="3" TYPE="rtl" MODULENAME="mux_63_64_1_1" DISPNAME="mux_63_64_1_1_U42" RTLNAME="mont_mult_mux_63_64_1_1">
+      <Resources LUT="128"/>
+    </RtlModule>
+    <RtlModule CELL="inst/control_s_axi_U" BINDMODULE="mont_mult_control_s_axi" DEPTH="1" TYPE="rtl" MODULENAME="control_s_axi" DISPNAME="control_s_axi_U" RTLNAME="mont_mult_control_s_axi">
+      <Resources FF="281" LUT="376"/>
+    </RtlModule>
+    <RtlModule CELL="inst/entry_proc_U0" DEPTH="1" TYPE="function" MODULENAME="entry_proc" DISPNAME="entry_proc_U0" RTLNAME="mont_mult_entry_proc">
+      <Resources FF="1"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_a_m_axi_U" BINDMODULE="mont_mult_gmem_a_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_a_m_axi" DISPNAME="gmem_a_m_axi_U" RTLNAME="mont_mult_gmem_a_m_axi">
+      <Resources BRAM="46" FF="1508" LUT="1220"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_b_m_axi_U" BINDMODULE="mont_mult_gmem_b_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_b_m_axi" DISPNAME="gmem_b_m_axi_U" RTLNAME="mont_mult_gmem_b_m_axi">
+      <Resources BRAM="46" FF="1508" LUT="1221"/>
+    </RtlModule>
+    <RtlModule CELL="inst/gmem_result_m_axi_U" BINDMODULE="mont_mult_gmem_result_m_axi" DEPTH="1" TYPE="rtl" MODULENAME="gmem_result_m_axi" DISPNAME="gmem_result_m_axi_U" RTLNAME="mont_mult_gmem_result_m_axi">
+      <Resources BRAM="16" FF="1579" LUT="2271"/>
+    </RtlModule>
+    <RtlModule CELL="inst/inStream_A_U" BINDMODULE="mont_mult_fifo_w384_d8_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d8_A" DISPNAME="inStream_A_U" RTLNAME="mont_mult_fifo_w384_d8_A">
+      <Resources FF="401" LUT="235"/>
+      <LocalResources FF="14" LUT="12"/>
+    </RtlModule>
+    <RtlModule CELL="inst/inStream_B_U" BINDMODULE="mont_mult_fifo_w384_d8_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d8_A" DISPNAME="inStream_B_U" RTLNAME="mont_mult_fifo_w384_d8_A">
+      <Resources FF="401" LUT="235"/>
+      <LocalResources FF="14" LUT="12"/>
+    </RtlModule>
+    <RtlModule CELL="inst/outStream_U" BINDMODULE="mont_mult_fifo_w384_d8_A" DEPTH="1" TYPE="rtl" MODULENAME="fifo_w384_d8_A" DISPNAME="outStream_U" RTLNAME="mont_mult_fifo_w384_d8_A">
+      <Resources FF="400" LUT="233"/>
+      <LocalResources FF="13" LUT="11"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0" DEPTH="1" TYPE="function" MODULENAME="read_input_1" DISPNAME="read_input_1_U0" RTLNAME="mont_mult_read_input_1">
+      <SubModules count="1">grp_read_input_1_Pipeline_mem_rd_fu_62</SubModules>
+      <Resources FF="176" LUT="163"/>
+      <LocalResources FF="106" LUT="66"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0/grp_read_input_1_Pipeline_mem_rd_fu_62" DEPTH="2" TYPE="function" MODULENAME="read_input_1_Pipeline_mem_rd" DISPNAME="grp_read_input_1_Pipeline_mem_rd_fu_62" RTLNAME="mont_mult_read_input_1_Pipeline_mem_rd">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="70" LUT="97"/>
+      <LocalResources FF="68" LUT="15"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_1_U0/grp_read_input_1_Pipeline_mem_rd_fu_62/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="82"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0" DEPTH="1" TYPE="function" MODULENAME="read_input" DISPNAME="read_input_U0" RTLNAME="mont_mult_read_input">
+      <SubModules count="1">grp_read_input_Pipeline_mem_rd_fu_84</SubModules>
+      <Resources FF="177" LUT="170"/>
+      <LocalResources FF="107" LUT="71"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84" DEPTH="2" TYPE="function" MODULENAME="read_input_Pipeline_mem_rd" DISPNAME="grp_read_input_Pipeline_mem_rd_fu_84" RTLNAME="mont_mult_read_input_Pipeline_mem_rd">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="70" LUT="99"/>
+      <LocalResources FF="68" LUT="14"/>
+    </RtlModule>
+    <RtlModule CELL="inst/read_input_U0/grp_read_input_Pipeline_mem_rd_fu_84/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="85"/>
+    </RtlModule>
+    <RtlModule CELL="inst/result_c_U" BINDMODULE="mont_mult_fifo_w64_d4_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w64_d4_S" DISPNAME="result_c_U" RTLNAME="mont_mult_fifo_w64_d4_S">
+      <Resources FF="237" LUT="68"/>
+      <LocalResources FF="5" LUT="9"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="result_c_U" SOURCE="mont_mult.cpp:77" URAM="0" VARIABLE="result_c"/>
+    </RtlModule>
+    <RtlModule CELL="inst/size_c11_U" BINDMODULE="mont_mult_fifo_w32_d2_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w32_d2_S" DISPNAME="size_c11_U" RTLNAME="mont_mult_fifo_w32_d2_S">
+      <Resources FF="68" LUT="37"/>
+      <LocalResources FF="4" LUT="6"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="size_c11_U" SOURCE="mont_mult.cpp:77" URAM="0" VARIABLE="size_c11"/>
+    </RtlModule>
+    <RtlModule CELL="inst/size_c_U" BINDMODULE="mont_mult_fifo_w32_d2_S" DEPTH="1" TYPE="resource" MODULENAME="fifo_w32_d2_S" DISPNAME="size_c_U" RTLNAME="mont_mult_fifo_w32_d2_S">
+      <Resources FF="68" LUT="39"/>
+      <LocalResources FF="4" LUT="6"/>
+      <BindNode BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_storage fifo" DSP="0" ID="" IMPL="srl" LATENCY="0" LOOP="" OPTYPE="fifo" PRAGMA="" RTLNAME="size_c_U" SOURCE="mont_mult.cpp:77" URAM="0" VARIABLE="size_c"/>
+    </RtlModule>
+    <RtlModule CELL="inst/start_for_compute_mm_U0_U" BINDMODULE="mont_mult_start_for_compute_mm_U0" DEPTH="1" TYPE="rtl" MODULENAME="start_for_compute_mm_U0" DISPNAME="start_for_compute_mm_U0_U" RTLNAME="mont_mult_start_for_compute_mm_U0">
+      <Resources FF="4" LUT="6"/>
+    </RtlModule>
+    <RtlModule CELL="inst/start_for_write_result_U0_U" BINDMODULE="mont_mult_start_for_write_result_U0" DEPTH="1" TYPE="rtl" MODULENAME="start_for_write_result_U0" DISPNAME="start_for_write_result_U0_U" RTLNAME="mont_mult_start_for_write_result_U0">
+      <Resources FF="5" LUT="10"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0" DEPTH="1" TYPE="function" MODULENAME="write_result" DISPNAME="write_result_U0" RTLNAME="mont_mult_write_result">
+      <SubModules count="1">grp_write_result_Pipeline_mem_wr_fu_75</SubModules>
+      <Resources FF="707" LUT="210"/>
+      <LocalResources FF="255" LUT="92"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0/grp_write_result_Pipeline_mem_wr_fu_75" DEPTH="2" TYPE="function" MODULENAME="write_result_Pipeline_mem_wr" DISPNAME="grp_write_result_Pipeline_mem_wr_fu_75" RTLNAME="mont_mult_write_result_Pipeline_mem_wr">
+      <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+      <Resources FF="452" LUT="118"/>
+      <LocalResources FF="450" LUT="41"/>
+    </RtlModule>
+    <RtlModule CELL="inst/write_result_U0/grp_write_result_Pipeline_mem_wr_fu_75/flow_control_loop_pipe_sequential_init_U" BINDMODULE="mont_mult_flow_control_loop_pipe_sequential_init" DEPTH="3" TYPE="rtl" MODULENAME="flow_control_loop_pipe_sequential_init" DISPNAME="flow_control_loop_pipe_sequential_init_U" RTLNAME="mont_mult_flow_control_loop_pipe_sequential_init">
+      <Resources FF="2" LUT="78"/>
+    </RtlModule>
+  </RtlModules>
+  <TimingPaths>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[0]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[10]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[11]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[12]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[13]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[14]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[15]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[16]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[17]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+    <TPATH DATAPATH_DELAY="2.271" DATAPATH_LOGIC_DELAY="2.184" DATAPATH_NET_DELAY="0.087" ENDPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST/ALU_OUT[18]" LOGIC_LEVELS="5" MAX_FANOUT="1" SLACK="-0.770" STARTPOINT_PIN="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST/CLK">
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff0_reg__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/tmp_product__0/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+      <CELL NAME="compute_mm_U0/grp_rtl_model_fu_87/mul_64ns_64ns_128_5_1_U35/buff1_reg__1/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    </TPATH>
+  </TimingPaths>
+  <VivadoReportFiles>
+    <ReportFile TYPE="design_analysis" PATH="verilog/report/mont_mult_design_analysis_routed.rpt"/>
+    <ReportFile TYPE="failfast" PATH="verilog/report/mont_mult_failfast_routed.rpt"/>
+    <ReportFile TYPE="status" PATH="verilog/report/mont_mult_status_routed.rpt"/>
+    <ReportFile TYPE="timing" PATH="verilog/report/mont_mult_timing_routed.rpt"/>
+    <ReportFile TYPE="timing_paths" PATH="verilog/report/mont_mult_timing_paths_routed.rpt"/>
+    <ReportFile TYPE="utilization" PATH="verilog/report/mont_mult_utilization_routed.rpt"/>
+    <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/mont_mult_utilization_hierarchical_routed.rpt"/>
+  </VivadoReportFiles>
+  <GeneralInfo NAME="General Information">
+    <item NAME="Date" VALUE="Wed Sep 06 16:14:37 CST 2023"/>
+    <item NAME="Version" VALUE="2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)"/>
+    <item NAME="Project" VALUE="mont_mult"/>
+    <item NAME="Solution" VALUE="solution1 (Vitis Kernel Flow Target)"/>
+    <item NAME="Product family" VALUE="virtexuplusHBM"/>
+    <item NAME="Target device" VALUE="xcu55c-fsvh2892-2L-e"/>
+  </GeneralInfo>
+  <RunOptions NAME="Run Constraints &amp; Options">
+    <General NAME="Design Constraints &amp; Options">
+      <item NAME="Place &amp; Route target clock" VALUE="1.538 ns"/>
+      <item NAME="C-Synthesis target clock" VALUE="1.538 ns"/>
+      <item NAME="C-Synthesis uncertainty" VALUE="27%"/>
+      <item NAME="config_export -ip_xdc_file" VALUE=""/>
+      <item NAME="config_export -ip_xdc_ooc_file" VALUE=""/>
+    </General>
+    <Syn NAME="RTL Synthesis Options">
+      <item NAME="config_export -vivado_synth_strategy" VALUE="Flow_PerfOptimized_high"/>
+      <item NAME="config_export -vivado_synth_design_args" VALUE="-directive sdx_optimization_effort_high"/>
+    </Syn>
+    <Impl NAME="Place &amp; Route Options">
+      <item NAME="config_export -vivado_impl_strategy" VALUE="Performance_ExtraTimingOpt"/>
+      <item NAME="config_export -vivado_phys_opt" VALUE="all"/>
+      <item NAME="config_export -vivado_pblock" VALUE=""/>
+    </Impl>
+    <Reporting NAME="Reporting Options">
+      <item NAME="config_export -vivado_report_level" VALUE="2"/>
+      <item NAME="config_export -vivado_max_timing_paths" VALUE="10"/>
+    </Reporting>
+  </RunOptions>
+</profile>
+

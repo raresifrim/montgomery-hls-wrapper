@@ -15,5 +15,7 @@ using namespace std;
 
 //x*y = z
 void mont_mult(unsigned int size, ap_uint<384>* a, ap_uint<384>* b, ap_uint<384>* result);
+//comment following line when using Verilog RTL model
+void rtl_model(ap_uint<384> a, ap_uint<384> b, ap_uint<384>& result);
 
 #endif

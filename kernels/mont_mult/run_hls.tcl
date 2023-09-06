@@ -19,10 +19,15 @@ open_project -reset mont_mult
 
 # Add design files
 add_files mont_mult.cpp
+# When compiling for Verilog RTL model comment following line
+add_files rtl_model.cpp
+
 # Add test bench & files
 add_files -tb mont_mult_test.cpp
 # JSON file
-add_files -blackbox rtl_model.json
+# uncomment if verilog rtl model is desired
+# otherwise HLS model will be used
+#add_files -blackbox rtl_model.json
 
 # Set the top-level function
 set_top mont_mult
