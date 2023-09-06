@@ -95,23 +95,18 @@ int benchmark(const char *argv)
 	// Buffers are allocated using CL_MEM_USE_HOST_PTR for efficient memory and
 	// Device-to-host communication
 
-	cl_mem_ext_ptr_t host_buffer_ext;
-    host_buffer_ext.flags = XCL_MEM_EXT_HOST_ONLY;
-    host_buffer_ext.obj = NULL;
-    host_buffer_ext.param = 0;
-
 	cl::Buffer buffer_iMMa(context,
 						   CL_MEM_READ_ONLY | CL_MEM_EXT_PTR_XILINX,
-						   sizeof(ap_uint<384>) * TEST_RUNS, &host_buffer_ext, NULL);
+						   sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 	cl::Buffer buffer_iMMb(context,
 						   CL_MEM_READ_ONLY | CL_MEM_EXT_PTR_XILINX, 
-						   sizeof(ap_uint<384>) * TEST_RUNS, &host_buffer_ext, NULL);
+						   sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 
 	cl::Buffer buffer_oMM(context,
 						  CL_MEM_WRITE_ONLY | CL_MEM_EXT_PTR_XILINX,
-						  sizeof(ap_uint<384>) * TEST_RUNS, &host_buffer_ext, NULL);
+						  sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 	mont_mult.setArg(0, TEST_RUNS);
 	mont_mult.setArg(1, buffer_iMMa);
