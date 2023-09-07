@@ -23,7 +23,7 @@ inline int tvdiff(struct timeval *tv0, struct timeval *tv1)
 	return (tv1->tv_sec - tv0->tv_sec) * 1000000 + (tv1->tv_usec - tv0->tv_usec);
 }
 
-#define TEST_RUNS 1300000
+#define TEST_RUNS 100000
 
 void init_data_mont_mult(std::vector<ap_uint<384>> &a,
 			   		     std::vector<ap_uint<384>> &b)
@@ -62,7 +62,7 @@ int benchmark(const char *argv)
 
 	//prepare device and kernels for benchmarking
 	std::vector<cl::Device> devices = xcl::get_xil_devices();
-	cl::Device device = devices[1];
+	cl::Device device = devices[0];
 	// Creating Context and Command Queue for selected Device
 	cl::Context context(device, NULL, NULL, NULL, &err);
 
