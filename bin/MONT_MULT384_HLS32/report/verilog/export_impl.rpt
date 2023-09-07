@@ -1,0 +1,305 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Thu Sep 07 15:52:00 +08 2023
+    * Version:         2022.1 (Build 3526262 on Mon Apr 18 15:47:01 MDT 2022)
+    * Project:         mont_mult
+    * Solution:        solution1 (Vitis Kernel Flow Target)
+    * Product family:  virtexuplusHBM
+    * Target device:   xcu55c-fsvh2892-2L-e
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  1.538 ns
+    * C-Synthesis target clock:    1.538 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     Flow_PerfOptimized_high
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  Performance_ExtraTimingOpt
+    * config_export -vivado_phys_opt:       all
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              11696
+FF:               16205
+DSP:              10
+BRAM:             108
+URAM:             0
+SRL:              2038
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 1.538       |
+| Post-Synthesis | 1.651       |
+| Post-Route     | 1.926       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+-------------------------------------------------------------------------------+
+| Name                                           | LUT   | FF    | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source                                                                        |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+-------------------------------------------------------------------------------+
+| inst                                           | 11696 | 16205 | 10  | 108  |      |     |        |      |         |          |                                                                               |
+|   (inst)                                       | 3     | 43    |     |      |      |     |        |      |         |          |                                                                               |
+|   compute_mm_U0                                | 5157  | 8472  | 10  |      |      |     |        |      |         |          |                                                                               |
+|     (compute_mm_U0)                            | 24    | 868   |     |      |      |     |        |      |         |          |                                                                               |
+|     grp_rtl_model_fu_87                        | 5133  | 7604  | 10  |      |      |     |        |      |         |          |                                                                               |
+|       (grp_rtl_model_fu_87)                    | 3160  | 4560  |     |      |      |     |        |      |         |          |                                                                               |
+|       add_33ns_33ns_33_5_1_U25                 | 48    | 194   |     |      |      |     |        |      |         |          |                                                                               |
+|         bind_op add                            |       |       |     |      |      |     | yes    | dsp  | 0       | ret_V_7  | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541 |
+|       add_33ns_33ns_33_5_1_U33                 | 50    | 194   |     |      |      |     |        |      |         |          |                                                                               |
+|         bind_op add                            |       |       |     |      |      |     | yes    | dsp  | 0       | ret_V_9  | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541 |
+|       add_64ns_64ns_64_5_1_U26                 | 35    | 288   |     |      |      |     |        |      |         |          |                                                                               |
+|         bind_op add                            |       |       |     |      |      |     | yes    | dsp  | 0       | ret_V    | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541 |
+|       add_64ns_64ns_64_5_1_U34                 | 35    | 288   |     |      |      |     |        |      |         |          |                                                                               |
+|         bind_op add                            |       |       |     |      |      |     | yes    | dsp  | 0       | ret_V_5  | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1541 |
+|       lshr_384ns_9ns_384_6_1_U20               | 352   | 777   |     |      |      |     |        |      |         |          |                                                                               |
+|       lshr_384ns_9ns_384_6_1_U21               | 352   | 777   |     |      |      |     |        |      |         |          |                                                                               |
+|       lshr_384ns_9ns_384_6_1_U29               | 269   | 390   |     |      |      |     |        |      |         |          |                                                                               |
+|       mul_32ns_32ns_64_5_1_U24                 |       | 51    | 4   |      |      |     |        |      |         |          |                                                                               |
+|         bind_op mul                            |       |       |     |      |      |     | yes    | dsp  | 4       | ret_V_6  | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1540 |
+|       mul_32ns_32ns_64_5_1_U32                 |       | 51    | 4   |      |      |     |        |      |         |          |                                                                               |
+|         bind_op mul                            |       |       |     |      |      |     | yes    | dsp  | 4       | ret_V_8  | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:1540 |
+|       mul_32s_19s_32_5_1_U28                   |       | 17    | 2   |      |      |     |        |      |         |          |                                                                               |
+|         bind_op mul                            |       |       |     |      |      |     |        | auto | 4       | m        | /tools/Xilinx/Vitis_HLS/2022.1/common/technology/autopilot/ap_int_base.h:232  |
+|       mux_124_32_1_1_U22                       | 128   |       |     |      |      |     |        |      |         |          |                                                                               |
+|       mux_124_32_1_1_U27                       | 128   | 17    |     |      |      |     |        |      |         |          |                                                                               |
+|       mux_124_32_1_1_U30                       | 128   |       |     |      |      |     |        |      |         |          |                                                                               |
+|       mux_235_32_1_1_U23                       | 224   |       |     |      |      |     |        |      |         |          |                                                                               |
+|       mux_235_32_1_1_U31                       | 224   |       |     |      |      |     |        |      |         |          |                                                                               |
+|   control_s_axi_U                              | 387   | 281   |     |      |      |     |        |      |         |          |                                                                               |
+|   entry_proc_U0                                |       | 1     |     |      |      |     |        |      |         |          |                                                                               |
+|   gmem_a_m_axi_U                               | 1220  | 1514  |     | 46   |      |     |        |      |         |          |                                                                               |
+|   gmem_b_m_axi_U                               | 1236  | 1557  |     | 46   |      |     |        |      |         |          |                                                                               |
+|   gmem_result_m_axi_U                          | 2279  | 1682  |     | 16   |      |     |        |      |         |          |                                                                               |
+|   inStream_A_U                                 | 236   | 401   |     |      |      |     |        |      |         |          |                                                                               |
+|     (inStream_A_U)                             | 14    | 14    |     |      |      |     |        |      |         |          |                                                                               |
+|   inStream_B_U                                 | 238   | 402   |     |      |      |     |        |      |         |          |                                                                               |
+|     (inStream_B_U)                             | 16    | 15    |     |      |      |     |        |      |         |          |                                                                               |
+|   outStream_U                                  | 235   | 405   |     |      |      |     |        |      |         |          |                                                                               |
+|     (outStream_U)                              | 12    | 13    |     |      |      |     |        |      |         |          |                                                                               |
+|   read_input_1_U0                              | 166   | 175   |     |      |      |     |        |      |         |          |                                                                               |
+|     (read_input_1_U0)                          | 73    | 106   |     |      |      |     |        |      |         |          |                                                                               |
+|     grp_read_input_1_Pipeline_mem_rd_fu_62     | 93    | 69    |     |      |      |     |        |      |         |          |                                                                               |
+|       (grp_read_input_1_Pipeline_mem_rd_fu_62) | 12    | 67    |     |      |      |     |        |      |         |          |                                                                               |
+|       flow_control_loop_pipe_sequential_init_U | 82    | 2     |     |      |      |     |        |      |         |          |                                                                               |
+|   read_input_U0                                | 168   | 179   |     |      |      |     |        |      |         |          |                                                                               |
+|     (read_input_U0)                            | 72    | 110   |     |      |      |     |        |      |         |          |                                                                               |
+|     grp_read_input_Pipeline_mem_rd_fu_84       | 96    | 69    |     |      |      |     |        |      |         |          |                                                                               |
+|       (grp_read_input_Pipeline_mem_rd_fu_84)   | 12    | 67    |     |      |      |     |        |      |         |          |                                                                               |
+|       flow_control_loop_pipe_sequential_init_U | 84    | 2     |     |      |      |     |        |      |         |          |                                                                               |
+|   result_c_U                                   | 67    | 237   |     |      |      |     |        |      |         |          |                                                                               |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | result_c | mont_mult.cpp:77                                                              |
+|   size_c11_U                                   | 38    | 68    |     |      |      |     |        |      |         |          |                                                                               |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c11 | mont_mult.cpp:77                                                              |
+|   size_c_U                                     | 39    | 68    |     |      |      |     |        |      |         |          |                                                                               |
+|     bind_storage fifo                          |       |       |     |      |      |     |        | srl  | 0       | size_c   | mont_mult.cpp:77                                                              |
+|   start_for_compute_mm_U0_U                    | 7     | 4     |     |      |      |     |        |      |         |          |                                                                               |
+|   start_for_write_result_U0_U                  | 11    | 5     |     |      |      |     |        |      |         |          |                                                                               |
+|   write_result_U0                              | 213   | 711   |     |      |      |     |        |      |         |          |                                                                               |
+|     (write_result_U0)                          | 93    | 255   |     |      |      |     |        |      |         |          |                                                                               |
++------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+-------------------------------------------------------------------------------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 0.90%  | OK     |
+| FD                                                        | 50%       | 0.62%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 0.45%  | OK     |
+| CARRY8                                                    | 25%       | 0.08%  | OK     |
+| MUXF7                                                     | 15%       | 0.16%  | OK     |
+| DSP                                                       | 80%       | 0.11%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 2.68%  | OK     |
+| URAM                                                      | 80%       | 0.00%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 1.40%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 24444     | 393    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.300ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.208ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was NOT met
++--------+--------+--------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path   |  SLACK | STARTPOINT PIN                                   | ENDPOINT PIN                                             | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|        |        |                                                  |                                                          |              |            |                |          DELAY |        DELAY |
++--------+--------+--------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1  | -0.388 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[35]/CE |            4 |         84 |          1.823 |          0.401 |        1.422 |
+| Path2  | -0.388 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[36]/CE |            4 |         84 |          1.823 |          0.401 |        1.422 |
+| Path3  | -0.388 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[47]/CE |            4 |         84 |          1.823 |          0.401 |        1.422 |
+| Path4  | -0.388 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[53]/CE |            4 |         84 |          1.823 |          0.401 |        1.422 |
+| Path5  | -0.387 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[62]/CE |            4 |         84 |          1.822 |          0.401 |        1.421 |
+| Path6  | -0.387 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[79]/CE |            4 |         84 |          1.822 |          0.401 |        1.421 |
+| Path7  | -0.387 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[87]/CE |            4 |         84 |          1.822 |          0.401 |        1.421 |
+| Path8  | -0.387 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[92]/CE |            4 |         84 |          1.822 |          0.401 |        1.421 |
+| Path9  | -0.382 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[17]/CE |            4 |         84 |          1.817 |          0.401 |        1.416 |
+| Path10 | -0.382 | gmem_result_m_axi_U/bus_write/end_addr_reg[52]/C | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[18]/CE |            4 |         84 |          1.817 |          0.401 |        1.416 |
++--------+--------+--------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path1 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[35]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path2 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[36]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path3 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[47]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path4 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[53]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path5 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[62]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path6 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[79]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path7 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[87]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path8 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[92]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path9 Cells                                                       | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[17]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+    +-------------------------------------------------------------------+-------------------+
+    | Path10 Cells                                                      | Primitive Type    |
+    +-------------------------------------------------------------------+-------------------+
+    | gmem_result_m_axi_U/bus_write/end_addr_reg[52]                    | REGISTER.SDR.FDRE |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_8__1 | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_2__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/mem_reg[30][0]_srl31_i_1__2 | CLB.CARRY.CARRY8  |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1[95]_i_1__3_comp     | CLB.LUT.LUT6      |
+    | gmem_result_m_axi_U/bus_write/rs_wreq/data_p1_reg[18]             | REGISTER.SDR.FDRE |
+    +-------------------------------------------------------------------+-------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-------------------------------------------------------------------+
+| Report Type              | Report Location                                                   |
++--------------------------+-------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/mont_mult_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/mont_mult_failfast_routed.rpt                 |
+| status                   | impl/verilog/report/mont_mult_status_routed.rpt                   |
+| timing                   | impl/verilog/report/mont_mult_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/mont_mult_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/mont_mult_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/mont_mult_utilization_hierarchical_routed.rpt |
++--------------------------+-------------------------------------------------------------------+
+
+
