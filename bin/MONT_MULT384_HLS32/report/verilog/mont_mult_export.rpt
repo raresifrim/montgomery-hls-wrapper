@@ -22,3 +22,5 @@ CP required:                     1.538
 CP achieved post-synthesis:      1.651
 CP achieved post-implementation: 1.926
 Timing not met
+
+FREQ=510MHz
