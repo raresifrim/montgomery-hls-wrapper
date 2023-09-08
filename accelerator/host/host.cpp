@@ -96,16 +96,16 @@ int benchmark(const char *argv)
 	// Device-to-host communication
 
 	cl::Buffer buffer_iMMa(context,
-						   CL_MEM_READ_ONLY | CL_MEM_EXT_PTR_XILINX,
+						   CL_MEM_ALLOC_HOST_PTR,
 						   sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 	cl::Buffer buffer_iMMb(context,
-						   CL_MEM_READ_ONLY | CL_MEM_EXT_PTR_XILINX, 
+						   CL_MEM_ALLOC_HOST_PTR, 
 						   sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 
 	cl::Buffer buffer_oMM(context,
-						  CL_MEM_WRITE_ONLY | CL_MEM_EXT_PTR_XILINX,
+						  CL_MEM_ALLOC_HOST_PTR,
 						  sizeof(ap_uint<384>) * TEST_RUNS, NULL);
 
 	mont_mult.setArg(0, TEST_RUNS);
