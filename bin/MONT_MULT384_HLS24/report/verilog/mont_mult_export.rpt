@@ -4,23 +4,23 @@ Implementation tool: Xilinx Vivado v.2022.1
 Project:             mont_mult
 Solution:            solution1
 Device target:       xcu55c-fsvh2892-2L-e
-Report date:         Wed Sep 06 10:07:01 +08 2023
+Report date:         Thu Sep 07 15:05:42 CST 2023
 
 #=== Post-Implementation Resource usage ===
 SLICE:            0
-LUT:          20826
-FF:           43548
-DSP:             48
+LUT:          11883
+FF:           15942
+DSP:              8
 BRAM:           108
 URAM:             0
 LATCH:            0
-SRL:           2079
-CLB:           6883
+SRL:           2038
+CLB:           3165
 
 #=== Final timing ===
 CP required:                     1.538
-CP achieved post-synthesis:      1.950
-CP achieved post-implementation: 2.235
+CP achieved post-synthesis:      1.651
+CP achieved post-implementation: 1.630
 Timing not met
 
-FREQ=437MHz
+FREQ=514MHz
