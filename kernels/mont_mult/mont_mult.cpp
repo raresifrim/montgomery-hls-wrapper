@@ -17,7 +17,7 @@ Data Flow Stream will be implemented as below:
 
 //define C function for rtl_model
 //uncomment this line when using Verilog RTL model
-//void rtl_model(ap_uint<384> a, ap_uint<384> b, ap_uint<384>& result);
+void rtl_model(ap_uint<384> a, ap_uint<384> b, ap_uint<384>& result);
 
 // Read Data from Global Memory and write into Stream inStream
 static void read_input(ap_uint<384>* in, hls::stream<ap_uint<384>>& inStream, int size) {
@@ -37,7 +37,7 @@ static void compute_mm(hls::stream<ap_uint<384>>& inStream_X,
 execute:
     for (int i = 0; i < size; i++) {
     //uncomment below pragma when Verilog RTL model is used
-    //#pragma HLS PIPELINE OFF //cannot use ap_ctrl_chain in pipeline region
+    #pragma HLS PIPELINE OFF //cannot use ap_ctrl_chain in pipeline region
         ap_uint<384> result = 0;
         rtl_model(inStream_X.read(), inStream_Y.read(), result);
         outStream << result;

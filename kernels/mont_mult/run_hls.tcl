@@ -20,14 +20,14 @@ open_project -reset mont_mult
 # Add design files
 add_files mont_mult.cpp
 # When compiling for Verilog RTL model comment following line
-add_files rtl_model.cpp
+#add_files rtl_model.cpp
 
 # Add test bench & files
 add_files -tb mont_mult_test.cpp
 # JSON file
 # uncomment if verilog rtl model is desired
 # otherwise HLS model will be used
-#add_files -blackbox rtl_model.json
+add_files -blackbox rtl_model.json
 
 # Set the top-level function
 set_top mont_mult
@@ -45,11 +45,10 @@ set_part {xcu55c-fsvh2892-2L-e}
 #ALVEO U250
 #set_part {xcu250-figd2104-2L-e}
 
-create_clock -period "650MHz"
+create_clock -period "550MHz"
 
 # Set variable to select which steps to execute
 set hls_exec 3
-
 
 csim_design
 
@@ -70,7 +69,7 @@ if {$hls_exec == 1} {
     config_export -vivado_synth_strategy Flow_PerfOptimized_high
 	config_export -vivado_phys_opt all
 #	export_design -format xo -output mont_mult.xo
-	export_design -flow impl -format xo -output mont_mult.xo 
+	export_design -flow impl -format xo -output mont_mult.xo
 
 } else {
 	# Default is to exit after setup

@@ -54,8 +54,8 @@ PACKAGE_OUT = ./package.$(TARGET)
 
 VPP_PFLAGS :=
 CMD_ARGS = $(BUILD_DIR)/krnl_montgomery.xclbin
-CXXFLAGS += -I$(XILINX_XRT)/include -I/tools/Xilinx/Vitis_HLS/2022.1/include -Wall -O0 -g -std=c++11
-LDFLAGS += -L$(XILINX_XRT)/lib -pthread -lOpenCL -lrt -Wno-unused-label -Wno-narrowing -DVERBOSE 
+CXXFLAGS += -I$(XILINX_XRT)/include -I/tools/Xilinx/Vitis_HLS/2022.2/include -Wall -O0 -g -std=c++14
+LDFLAGS += -L$(XILINX_XRT)/lib -pthread -lOpenCL -lrt -lxrt_coreutil -luuid -Wno-unused-label -Wno-narrowing -DVERBOSE 
 
 ########################## Checking if PLATFORM in allowlist #######################
 PLATFORM_BLOCKLIST += samsung vck zc u2_ nodma v70 
@@ -75,8 +75,8 @@ CXXFLAGS += -D USE_HBM
 ############################## Setting up Kernel Variables ##############################
 # Kernel compiler global settings
 VPP_FLAGS += --save-temps
-VPP_FLAGS += --hls.jobs 20
-VPP_LDFLAGS += --optimize 2 --vivado.impl.job 20 --vivado.synth.jobs 20
+VPP_FLAGS += --hls.jobs 16
+VPP_LDFLAGS += --optimize 2 --vivado.impl.job 16 --vivado.synth.jobs 16
 
 VPP_FLAGS += -I$(XFLIB_DIR)/L1/include
 VPP_FLAGS += -Iinclude
@@ -101,7 +101,7 @@ xclbin: build
 
 $(BUILD_DIR)/krnl_montgomery.xclbin: ../kernels/mont_mult/mont_mult.xo
 	mkdir -p $(BUILD_DIR)
-	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 650 --config conn.cfg  $(+)
+	v++ -l $(VPP_FLAGS) $(VPP_LDFLAGS) -t $(TARGET) --platform $(PLATFORM) --temp_dir $(TEMP_DIR) -o'$(LINK_OUTPUT)' --kernel_frequency 550 --config conn.cfg  $(+)
 	v++ -p $(LINK_OUTPUT) $(VPP_FLAGS) -t $(TARGET) --platform $(PLATFORM) --package.out_dir $(PACKAGE_OUT) -o $(BUILD_DIR)/krnl_montgomery.xclbin
 
 ############################## Setting Rules for Host (Building Host Executable) ####################################
